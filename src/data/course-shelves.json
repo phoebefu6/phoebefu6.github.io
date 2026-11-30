@@ -4,7 +4,7 @@
   "excludedBuckets": [
     "move"
   ],
-  "generatedAt": "2026-11-26T10:02:05.928Z",
+  "generatedAt": "2026-11-30T10:35:28.723Z",
   "shelves": [
     {
       "id": "data-analytics-engineering",
@@ -15,7 +15,7 @@
       ],
       "samples": "SQL, warehouse, dbt, pipelines, streaming",
       "icon": "Database",
-      "liveCount": 34
+      "liveCount": 37
     },
     {
       "id": "ai-llms",
@@ -56,7 +56,7 @@
       ],
       "samples": "GDPR, PDPA, EU AI Act, SLOs, access",
       "icon": "ShieldCheck",
-      "liveCount": 14
+      "liveCount": 15
     },
     {
       "id": "builder-tools-docs",
