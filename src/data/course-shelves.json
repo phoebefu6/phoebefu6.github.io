@@ -4,7 +4,7 @@
   "excludedBuckets": [
     "move"
   ],
-  "generatedAt": "2026-12-01T18:05:21.961Z",
+  "generatedAt": "2026-12-02T23:21:59.263Z",
   "shelves": [
     {
       "id": "data-analytics-engineering",
@@ -70,7 +70,7 @@
       ],
       "samples": "GitHub, HTML, diagrams, web3, quantum, IoT",
       "icon": "Wrench",
-      "liveCount": 37
+      "liveCount": 38
     },
     {
       "id": "leadership-product-business",
