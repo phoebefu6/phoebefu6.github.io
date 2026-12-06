@@ -4,7 +4,7 @@
   "excludedBuckets": [
     "move"
   ],
-  "generatedAt": "2026-12-02T23:21:59.263Z",
+  "generatedAt": "2026-12-06T09:27:57.793Z",
   "shelves": [
     {
       "id": "data-analytics-engineering",
@@ -84,7 +84,7 @@
       ],
       "samples": "Strategy, PMO, product, finance, shipping",
       "icon": "Compass",
-      "liveCount": 41
+      "liveCount": 43
     }
   ]
 }
