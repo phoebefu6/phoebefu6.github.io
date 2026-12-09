@@ -142,7 +142,7 @@ export function Products() {
                 <span className="mt-4 block text-[15px] font-semibold leading-snug text-ink group-hover:text-accent transition-colors font-display">
                   Browse all {liveCourseTotal} live courses
                 </span>
-                <span className="mt-1 block text-xs text-muted">The course shelf - the series front door</span>
+                <span className="mt-1 block text-xs text-ink/80">The course shelf - the series front door</span>
               </span>
             </a>
           </StaggerItem>
