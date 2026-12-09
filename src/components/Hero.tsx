@@ -13,7 +13,7 @@ function DotGrid() {
     <svg className="absolute inset-0 h-full w-full" aria-hidden>
       <defs>
         <pattern id="hero-dots" width="28" height="28" patternUnits="userSpaceOnUse">
-          <circle cx="1.5" cy="1.5" r="1.5" fill="rgba(147,51,234,0.07)" />
+          <circle cx="1.5" cy="1.5" r="1.5" fill="rgba(67,58,142,0.07)" />
         </pattern>
       </defs>
       <rect width="100%" height="100%" fill="url(#hero-dots)" />
