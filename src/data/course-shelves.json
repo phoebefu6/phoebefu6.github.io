@@ -4,7 +4,7 @@
   "excludedBuckets": [
     "move"
   ],
-  "generatedAt": "2026-12-13T15:00:36.456Z",
+  "generatedAt": "2026-12-17T07:45:27.205Z",
   "shelves": [
     {
       "id": "data-analytics-engineering",
@@ -25,7 +25,7 @@
       ],
       "samples": "Claude, RAG, agents, evals, MCP",
       "icon": "Cpu",
-      "liveCount": 21
+      "liveCount": 22
     },
     {
       "id": "applied-ai",
@@ -70,7 +70,7 @@
       ],
       "samples": "GitHub, HTML, diagrams, web3, quantum, IoT",
       "icon": "Wrench",
-      "liveCount": 40
+      "liveCount": 41
     },
     {
       "id": "leadership-product-business",
@@ -84,7 +84,7 @@
       ],
       "samples": "Strategy, PMO, product, finance, shipping",
       "icon": "Compass",
-      "liveCount": 43
+      "liveCount": 45
     }
   ]
 }
