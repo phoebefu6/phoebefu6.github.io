@@ -4,7 +4,7 @@
   "excludedBuckets": [
     "move"
   ],
-  "generatedAt": "2026-12-17T07:45:27.205Z",
+  "generatedAt": "2026-12-18T07:11:12.950Z",
   "shelves": [
     {
       "id": "data-analytics-engineering",
@@ -25,7 +25,7 @@
       ],
       "samples": "Claude, RAG, agents, evals, MCP",
       "icon": "Cpu",
-      "liveCount": 22
+      "liveCount": 23
     },
     {
       "id": "applied-ai",
@@ -84,7 +84,7 @@
       ],
       "samples": "Strategy, PMO, product, finance, shipping",
       "icon": "Compass",
-      "liveCount": 45
+      "liveCount": 46
     }
   ]
 }
