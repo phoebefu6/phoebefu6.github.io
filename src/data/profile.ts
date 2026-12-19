@@ -10,7 +10,10 @@ export const profile = {
   philosophy:
     'Strategy decks do not move metrics. Working systems do.',
   location: 'Singapore',
-  /** Public contact email. Empty = the main call to action falls back to LinkedIn. */
+  /**
+   * Keep EMPTY - decided by Phoebe 2026-12-19. Every call to action goes to LinkedIn so she can
+   * screen contacts (they must follow or connect first). A public email invites scams.
+   */
   email: '',
   socials: {
     linkedin: 'https://www.linkedin.com/in/phoebe-fu-50168895',

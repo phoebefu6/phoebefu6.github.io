@@ -79,7 +79,7 @@ export function Navbar() {
           href="#contact"
           className="hidden lg:inline-flex items-center rounded-[2px] bg-accent px-4 py-1.5 text-[13px] font-semibold text-white hover:bg-accent-deep transition-colors"
         >
-          Book a call
+          Let's connect
         </a>
 
         {/* Mobile toggle */}

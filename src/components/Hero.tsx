@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, Sparkles, CalendarClock } from 'lucide-react'
+import { ArrowRight, Sparkles } from 'lucide-react'
+import { LinkedinIcon } from './ui/BrandIcons'
 import { Magnet } from './ui/Magnet'
 import { profile, primaryCta } from '../data/profile'
 import { track } from '../lib/track'
@@ -131,11 +132,11 @@ export function Hero() {
             <a
               href={primaryCta.href}
               {...(primaryCta.external ? { target: '_blank', rel: 'noreferrer' } : {})}
-              onClick={() => track('cta-hero-book-call')}
+              onClick={() => track('cta-hero-linkedin')}
               className="group inline-flex items-center gap-2 rounded-[2px] bg-accent px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-deep"
             >
-              <CalendarClock size={15} />
-              Book an intro call
+              <LinkedinIcon size={15} />
+              Connect on LinkedIn
               <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
             </a>
           </Magnet>

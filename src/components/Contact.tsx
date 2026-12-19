@@ -1,4 +1,4 @@
-import { ArrowUpRight, CalendarClock } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { SectionTitle } from './ui/SectionTitle'
 import { Reveal } from './ui/Reveal'
 import { GithubIcon, LinkedinIcon } from './ui/BrandIcons'
@@ -39,18 +39,18 @@ export function Contact() {
             <a
               href={primaryCta.href}
               {...(primaryCta.external ? { target: '_blank', rel: 'noreferrer' } : {})}
-              onClick={() => track('cta-contact-book-call')}
+              onClick={() => track('cta-contact-linkedin')}
               className="group inline-flex items-center gap-2 rounded-[2px] bg-accent px-8 py-4 text-base font-semibold text-white transition-colors hover:bg-accent-deep"
             >
-              <CalendarClock size={17} />
-              Book an intro call
+              <LinkedinIcon size={17} />
+              Connect on LinkedIn
               <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
             <p className="text-sm text-muted">
               {profile.email ? (
                 <>Or write to <a className="font-medium text-accent" href={`mailto:${profile.email}`}>{profile.email}</a></>
               ) : (
-                'Send a short note on LinkedIn.'
+                'Follow or connect first, then send a short note about what you need.'
               )}
             </p>
           </div>
