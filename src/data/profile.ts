@@ -6,10 +6,12 @@ export const profile = {
   role: 'Data & AI Leader · Builder · Fractional CDAIO',
   tagline: 'I turn data and AI into products, teams, and decisions that ship.',
   intro:
-    'Head of Data Science & Applied AI at example-company. 12 years building and scaling data and AI teams across ecommerce, healthcare, banking, consulting, and retail. Certified Chief Data, Analytics and AI Officer (NUS, Full Marks). I design data and AI strategy end to end - then I open the editor and build it.',
+    'Head of Data Science & Applied AI at example-company. 12 years building and scaling data and AI teams across ecommerce, healthcare, banking, consulting, and retail. Certified Chief Data, Analytics and AI Officer (NUS, Full Marks). I set the data and AI agenda end to end and own what ships: roadmap, quality, guardrails and governance.',
   philosophy:
     'Strategy decks do not move metrics. Working systems do.',
   location: 'Singapore',
+  /** Public contact email. Empty = the main call to action falls back to LinkedIn. */
+  email: '',
   socials: {
     linkedin: 'https://www.linkedin.com/in/phoebe-fu-50168895',
     github: 'https://github.com/phoebefu6',
@@ -24,6 +26,14 @@ export const profile = {
     'Team Building (0 to 30+)',
     'AI & Data Literacy Training',
   ],
+}
+
+/** The ONE main call to action: email when set, otherwise LinkedIn. Every "Book a call" button reads this. */
+export const primaryCta = {
+  href: profile.email
+    ? `mailto:${profile.email}?subject=${encodeURIComponent('Intro call')}`
+    : profile.socials.linkedin,
+  external: !profile.email,
 }
 
 export interface Stat {

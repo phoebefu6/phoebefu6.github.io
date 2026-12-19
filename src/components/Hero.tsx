@@ -1,7 +1,8 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, Sparkles, CalendarClock } from 'lucide-react'
 import { Magnet } from './ui/Magnet'
-import { profile } from '../data/profile'
+import { profile, primaryCta } from '../data/profile'
+import { track } from '../lib/track'
 
 const ease = [0.21, 0.68, 0.36, 0.98] as const
 /** Spring-with-overshoot curve - the kinetic signature of the hero */
@@ -88,17 +89,17 @@ export function Hero() {
           className="mb-8 inline-flex items-center gap-2 border border-line bg-tint px-4 py-1.5 text-[13px] font-medium text-ink"
         >
           <Sparkles size={13} className="text-accent" />
-          The data & AI executive who still ships
+          Fractional CDAIO - data & AI leadership, part-time
         </motion.div>
 
         <h1 className="hero-headline max-w-5xl text-ink">
-          <SpringLine delay={0.1}>Anyone can ship now.</SpringLine>
+          <SpringLine delay={0.1}>Get your AI out</SpringLine>
           <SpringLine delay={0.28}>
-            Taking it <span className="whitespace-nowrap">end to end</span>
+            of <span className="whitespace-nowrap">pilot mode</span>
           </SpringLine>
           <SpringLine delay={0.46}>
             <span className="relative inline-block isolate text-accent">
-              is still the job.
+              and onto the P&amp;L.
               <motion.span
                 aria-hidden
                 className="absolute -z-10 bg-peach"
@@ -128,28 +129,25 @@ export function Hero() {
         >
           <Magnet>
             <a
-              href="#products"
+              href={primaryCta.href}
+              {...(primaryCta.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+              onClick={() => track('cta-hero-book-call')}
               className="group inline-flex items-center gap-2 rounded-[2px] bg-accent px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-deep"
             >
-              Explore products
+              <CalendarClock size={15} />
+              Book an intro call
               <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
             </a>
           </Magnet>
           <Magnet>
             <a
-              href="#writes"
+              href="#services"
+              onClick={() => track('cta-hero-services')}
               className="inline-flex items-center gap-2 rounded-[2px] border border-ink/25 px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
             >
-              Read my series
+              See how I help
             </a>
           </Magnet>
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2 px-2 py-3 text-sm font-medium text-muted transition-colors hover:text-accent"
-          >
-            <CalendarClock size={15} />
-            Book a consultation
-          </a>
         </motion.div>
       </div>
     </section>

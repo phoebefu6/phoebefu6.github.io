@@ -1,6 +1,8 @@
 import { Navbar } from './components/Navbar'
 import { ClickSpark } from './components/ui/ClickSpark'
 import { Hero } from './components/Hero'
+import { Pathways } from './components/Pathways'
+import { Cases } from './components/Cases'
 import { About } from './components/About'
 import { Products } from './components/Products'
 import { Services } from './components/Services'
@@ -15,9 +17,11 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
+        <Pathways />
         <About />
         <Products />
         <Services />
+        <Cases />
         <Writes />
         <Contact />
       </main>

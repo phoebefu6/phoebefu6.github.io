@@ -3,6 +3,10 @@ import type { LucideIcon } from 'lucide-react'
 import { SectionTitle } from './ui/SectionTitle'
 import { Stagger, StaggerItem } from './ui/Reveal'
 import { services } from '../data/services'
+import { track } from '../lib/track'
+
+const featured = services.filter((s) => s.featured)
+const others = services.filter((s) => !s.featured)
 
 const icons: Record<string, LucideIcon> = {
   Crown,
@@ -26,8 +30,8 @@ export function Services() {
           subtitle="Built on 12 years of doing the work - not borrowed frameworks."
         />
 
-        <Stagger className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-          {services.map((s) => {
+        <Stagger className="grid gap-6 md:grid-cols-3">
+          {featured.map((s) => {
             const Icon = icons[s.icon] ?? Box
             return (
               <StaggerItem key={s.id}>
@@ -58,6 +62,7 @@ export function Services() {
                   <div className="mt-auto pt-6 border-t border-line">
                     <a
                       href="#contact"
+                      onClick={() => track(`service-${s.id}`)}
                       className="inline-flex items-center gap-1 text-[13px] font-semibold text-accent hover:text-accent-deep transition-colors"
                     >
                       Curious? Let's chat <ArrowRight size={13} />
@@ -68,6 +73,16 @@ export function Services() {
             )
           })}
         </Stagger>
+
+        {others.length > 0 && (
+          <p className="mt-10 text-sm leading-relaxed text-muted">
+            <span className="font-semibold text-ink">Also available: </span>
+            {others.map((s) => s.name).join(' · ')}.{' '}
+            <a href="#contact" className="font-semibold text-accent hover:text-accent-deep">
+              Ask about scope
+            </a>
+          </p>
+        )}
       </div>
     </section>
   )

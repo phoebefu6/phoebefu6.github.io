@@ -12,7 +12,7 @@ export function About() {
         <SectionTitle
           kicker="About"
           index="01"
-          title="An executive who still opens the editor"
+          title="A data & AI leader who gets it to production"
           subtitle={profile.philosophy}
         />
 

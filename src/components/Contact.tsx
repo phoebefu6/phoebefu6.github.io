@@ -1,8 +1,9 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, CalendarClock } from 'lucide-react'
 import { SectionTitle } from './ui/SectionTitle'
 import { Reveal } from './ui/Reveal'
 import { GithubIcon, LinkedinIcon } from './ui/BrandIcons'
-import { profile } from '../data/profile'
+import { profile, primaryCta } from '../data/profile'
+import { track } from '../lib/track'
 
 const channels = [
   {
@@ -33,6 +34,28 @@ export function Contact() {
           align="center"
         />
 
+        <Reveal>
+          <div className="mb-12 flex flex-col items-center gap-3 text-center">
+            <a
+              href={primaryCta.href}
+              {...(primaryCta.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+              onClick={() => track('cta-contact-book-call')}
+              className="group inline-flex items-center gap-2 rounded-[2px] bg-accent px-8 py-4 text-base font-semibold text-white transition-colors hover:bg-accent-deep"
+            >
+              <CalendarClock size={17} />
+              Book an intro call
+              <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+            <p className="text-sm text-muted">
+              {profile.email ? (
+                <>Or write to <a className="font-medium text-accent" href={`mailto:${profile.email}`}>{profile.email}</a></>
+              ) : (
+                'Send a short note on LinkedIn.'
+              )}
+            </p>
+          </div>
+        </Reveal>
+
         <div className="grid gap-6 sm:grid-cols-2">
           {channels.map((c, i) => (
             <Reveal key={c.label} delay={i * 0.1}>
@@ -40,6 +63,7 @@ export function Contact() {
                 href={c.href}
                 target="_blank"
                 rel="noreferrer"
+                onClick={() => track(`contact-${c.label.toLowerCase()}`)}
                 className="card group relative flex h-full flex-col items-center p-10 text-center"
               >
                 <div className="accent-rule absolute top-0 inset-x-0 transition-all group-hover:h-1.5" aria-hidden />

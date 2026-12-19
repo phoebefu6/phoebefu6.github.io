@@ -5,11 +5,14 @@ export interface Service {
   overview: string
   outcomes: string[]
   process: string[]
+  /** Shown as a full card. Everything else is listed once under 'Also available'. */
+  featured?: boolean
 }
 
 export const services: Service[] = [
   {
     id: 'fractional-cdaio',
+    featured: true,
     name: 'Fractional CDAIO',
     icon: 'Crown',
     overview:
@@ -23,6 +26,7 @@ export const services: Service[] = [
   },
   {
     id: 'ai-strategy',
+    featured: true,
     name: 'AI Strategy & Roadmap',
     icon: 'Compass',
     overview:
@@ -62,6 +66,7 @@ export const services: Service[] = [
   },
   {
     id: 'executive-workshops',
+    featured: true,
     name: 'Executive AI Workshops',
     icon: 'Presentation',
     overview:
