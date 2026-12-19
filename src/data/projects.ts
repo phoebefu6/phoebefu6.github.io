@@ -129,6 +129,20 @@ export const projects: Project[] = [
     detail:
       '## The rule\n\nIf it takes a paragraph, it is not designed yet. Every mark has one meaning.\n\n## What is on the wall\n\nOne folder per work, each with the original image, its metadata, the idea behind it, and a case-study page on how it was made. Formats range across infographics, data portraits, concept maps, posters, cheatsheets and illustration, filterable by topic, style and tool.\n\n## Why publish the prompts\n\nAn explainer that cannot be checked is decoration. The recipe ships with the image - the prompt, the tool, and the reasoning - so the work is reproducible and arguable.',
   },
+  {
+    id: 'book-visuals-with-phoebe',
+    name: 'Book Visuals',
+    tagline: 'Big books, one argument map each',
+    description:
+      'My reading notes on big books, turned into one explorable map per book: fold, zoom and rearrange the ideas as a mind map, cards, timeline or outline. Shaped by real problems I am working through, with my own ideas and reflections - notes, not the books.',
+    status: 'Live',
+    tech: ['HTML', 'JavaScript', 'XMind', 'GitHub Pages'],
+    icon: 'BookOpen',
+    link: 'https://phoebefu6.github.io/book-visuals-with-phoebe/',
+    repo: 'https://github.com/phoebefu6/book-visuals-with-phoebe',
+    detail:
+      '## The idea\n\nA big book is one argument. I map it once, in my own words, so I can see the whole shape before going back to the pages that matter.\n\n## What is inside\n\nOne studio per book with four views - mind map, cards, timeline and outline - plus the one big idea and a hand-drawn sketch of how it works. Chinese books keep the original terms next to each topic. Every studio can be edited and saved, and exports to XMind.\n\n## Notes, not the books\n\nThese are my personal notes and reflections, not a summary or substitute for any book, and not endorsed by any author or publisher. Go to the book for the full reading.',
+  },
 ]
 
 /** The course shelf hub - front door to every live course */

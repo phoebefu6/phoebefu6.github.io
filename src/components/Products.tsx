@@ -2,7 +2,7 @@ import { useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import {
   ArrowUpRight, Layers, GraduationCap, PackageCheck, Palette, Star,
-  Database, Cpu, Briefcase, LineChart, ShieldCheck, Wrench, Compass,
+  Database, Cpu, Briefcase, LineChart, ShieldCheck, Wrench, Compass, BookOpen,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { SectionTitle } from './ui/SectionTitle'
@@ -26,6 +26,7 @@ const icons: Record<string, LucideIcon> = {
   ShieldCheck,
   Wrench,
   Compass,
+  BookOpen,
 }
 
 /** Hairline tier divider with an uppercase plum label */
@@ -53,7 +54,7 @@ export function Products() {
 
         {/* Tier 1 - flagships */}
         <TierLabel label="Flagships" />
-        <Stagger className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <Stagger className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((p) => {
             const Icon = icons[p.icon] ?? Layers
             return (
