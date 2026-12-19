@@ -94,13 +94,13 @@ export function Hero() {
         </motion.div>
 
         <h1 className="hero-headline max-w-5xl text-ink">
-          <SpringLine delay={0.1}>Get your AI out</SpringLine>
+          <SpringLine delay={0.1}>Anyone can ship now.</SpringLine>
           <SpringLine delay={0.28}>
-            of <span className="whitespace-nowrap">pilot mode</span>
+            Taking it <span className="whitespace-nowrap">end to end</span>
           </SpringLine>
           <SpringLine delay={0.46}>
             <span className="relative inline-block isolate text-accent">
-              and onto the P&amp;L.
+              is still the job.
               <motion.span
                 aria-hidden
                 className="absolute -z-10 bg-peach"
