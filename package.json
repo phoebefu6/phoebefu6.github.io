@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "sync:courses": "node scripts/sync-course-counts.mjs",
     "sync:courses:check": "node scripts/sync-course-counts.mjs --check",
-    "sync:courses:verify": "node scripts/sync-course-counts.mjs --verify"
+    "sync:courses:verify": "node scripts/sync-course-counts.mjs --verify",
+    "fetch:activity": "node scripts/fetch-activity.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.2",

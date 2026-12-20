@@ -59,6 +59,14 @@ jobs:
         if: steps.sync.outcome != 'success'
         run: echo "::warning::Course-count sync failed - deploying the last known good counts. See the Sync step log."
 
+      # Contribution calendar for the hero's activity tile (gitignored build artifact).
+      # On failure nothing is written and the tile shows a plain GitHub link.
+      - name: Fetch GitHub activity
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run fetch:activity
+
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
