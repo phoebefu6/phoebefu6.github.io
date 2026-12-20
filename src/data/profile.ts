@@ -69,12 +69,6 @@ export const education = [
     year: '2025',
     note: 'Full Marks',
   },
-  {
-    degree: "Data Science & Engineering, Master's Degree",
-    school: 'Singapore Management University',
-    year: '2014',
-    note: 'High Merit Award',
-  },
 ]
 
 export const certifications = [
