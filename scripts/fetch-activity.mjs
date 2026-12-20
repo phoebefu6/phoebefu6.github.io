@@ -46,8 +46,8 @@ const out = {
   total: cal.totalContributions,
   activeDays: days.filter((d) => d.n > 0).length,
   streak,
-  // Whole calendar weeks (Sunday first), so each row in the tile is one weekday
-  days: cal.weeks.slice(-26).flatMap((w) => w.contributionDays).map((d) => ({ date: d.date, n: d.contributionCount })),
+  // Whole calendar weeks (Sunday first), so each row in the tile is one weekday. 52 weeks; the tile shows 26 on narrow screens
+  days: cal.weeks.slice(-52).flatMap((w) => w.contributionDays).map((d) => ({ date: d.date, n: d.contributionCount })),
 }
 await mkdir(dirname(OUT), { recursive: true })
 await writeFile(OUT, JSON.stringify(out))

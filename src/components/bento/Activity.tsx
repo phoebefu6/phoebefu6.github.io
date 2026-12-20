@@ -23,8 +23,17 @@ function useActivity() {
 const level = (n: number) => (n === 0 ? 0 : n <= 5 ? 1 : n <= 20 ? 2 : 3)
 const fmt = (n: number) => n.toLocaleString('en-US')
 
+/** Last n whole calendar weeks (the final week may be partial, ending today). */
+function lastWeeks(days: Activity['days'], n: number) {
+  const tail = days.length % 7 || 7
+  return days.slice(Math.max(0, days.length - tail - (n - 1) * 7))
+}
+
 export function Activity() {
   const a = useActivity()
+  const [wide] = useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 1280px)').matches)
+  const shown = a ? (wide ? a.days : lastWeeks(a.days, 26)) : []
+  const span = wide ? 'Last 12 months' : 'Last 26 weeks'
 
   return (
     <a href={profile.socials.github} target="_blank" rel="noreferrer" className="tile spot group flex h-full flex-col p-5">
@@ -34,31 +43,31 @@ export function Activity() {
       </div>
       {a ? (
         <>
-          <p className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+          <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
             <span className="tile-num text-3xl tabular-nums">{fmt(a.total)}</span>
             <span className="text-[13px] text-muted">contributions in the last year</span>
+            {a.streak >= 2 && <span className="chip solid ml-auto tabular-nums">{a.streak}-day streak</span>}
           </p>
-          {a.streak >= 2 && (
-            <span className="chip solid mt-2 self-start tabular-nums">{a.streak}-day streak</span>
-          )}
           <div
-            className="mt-3 grid grid-flow-col gap-[2px]"
-            style={{ gridTemplateRows: 'repeat(7, auto)', gridTemplateColumns: `repeat(${Math.ceil(a.days.length / 7)}, minmax(0, 1fr))` }}
+            className="mt-3 grid grid-flow-col gap-[3px]"
+            style={{ gridTemplateRows: 'repeat(7, auto)', gridTemplateColumns: `repeat(${Math.ceil(shown.length / 7)}, minmax(0, 1fr))` }}
             role="img"
             aria-label={`${fmt(a.total)} GitHub contributions in the last year, current streak ${a.streak} days`}
           >
-            {a.days.map((d) => (
+            {shown.map((d) => (
               <span key={d.date} className="heat" data-l={level(d.n)} title={`${d.date}: ${d.n}`} />
             ))}
           </div>
-          <p className="mt-2 text-[11px] text-muted">Last 26 weeks</p>
         </>
       ) : (
         <p className="mt-3 text-sm leading-relaxed text-muted">
           Every product and course here is built in the open. See the daily commits on GitHub.
         </p>
       )}
-      <span className="mt-auto pt-3 text-[13px] font-semibold text-accent group-hover:text-accent-deep">github.com/phoebefu6</span>
+      <span className="mt-auto flex items-center justify-between pt-3 text-[13px]">
+        <span className="font-semibold text-accent group-hover:text-accent-deep">github.com/phoebefu6</span>
+        {a && <span className="text-[11px] text-muted">{span}</span>}
+      </span>
     </a>
   )
 }

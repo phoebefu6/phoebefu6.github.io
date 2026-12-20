@@ -173,31 +173,33 @@ export function Hero() {
           <div className="w-full max-w-[520px]"><BridgeSketch /></div>
         </motion.div>
 
-        <motion.div {...rise(0.3)} className="col-span-1 lg:col-span-3">
+        {/* Two compact number tiles stacked in one column, so the row height comes from content, not stretch */}
+        <motion.div {...rise(0.3)} className="col-span-2 grid grid-cols-2 gap-3 md:gap-4 lg:col-span-3 lg:grid-cols-1 lg:grid-rows-2">
           <Tilt className="h-full">
-            <a href="#products" className="tile spot flex h-full flex-col p-5">
+            <a href="#products" className="tile spot flex h-full flex-col justify-between gap-1 px-5 py-4">
               <span className="tile-label">Free courses, live</span>
-              <span className="tile-num mt-3 text-5xl md:text-6xl"><Counter value={liveCourseTotal} /></span>
-              <span className="mt-auto pt-3 text-[13px] font-semibold text-accent">Open the library</span>
+              <span className="flex flex-wrap items-baseline justify-between gap-x-3">
+                <span className="tile-num text-4xl"><Counter value={liveCourseTotal} /></span>
+                <span className="text-[13px] font-semibold text-accent">Open the library</span>
+              </span>
             </a>
           </Tilt>
-        </motion.div>
-
-        <motion.div {...rise(0.36)} className="col-span-1 lg:col-span-2">
           <Tilt className="h-full">
-            <a href="#about" className="tile spot flex h-full flex-col p-5">
+            <a href="#about" className="tile spot flex h-full flex-col justify-between gap-1 px-5 py-4">
               <span className="tile-label">Years in data &amp; AI</span>
-              <span className="tile-num mt-3 text-5xl md:text-6xl"><Counter value={12} suffix="+" /></span>
-              <span className="mt-auto pt-3 text-[13px] text-muted">Teams scaled 0 to 30+</span>
+              <span className="flex flex-wrap items-baseline justify-between gap-x-3">
+                <span className="tile-num text-4xl"><Counter value={12} suffix="+" /></span>
+                <span className="text-[13px] text-muted">Teams scaled 0 to 30+</span>
+              </span>
             </a>
           </Tilt>
         </motion.div>
 
-        <motion.div {...rise(0.42)} className="col-span-2 md:col-span-1 lg:col-span-4">
+        <motion.div {...rise(0.4)} className="col-span-2 lg:col-span-6">
           <Activity />
         </motion.div>
 
-        <motion.div {...rise(0.48)} className="col-span-2 md:col-span-1 lg:col-span-3">
+        <motion.div {...rise(0.48)} className="col-span-2 lg:col-span-3">
           <NextPost />
         </motion.div>
       </div>

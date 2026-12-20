@@ -108,7 +108,7 @@ function PinnedStory() {
 
   return (
     <div ref={ref} style={{ height: `${story.length * 90 + 30}vh` }} className="relative">
-      <div className="sticky top-[72px] flex h-[calc(100vh-72px)] flex-col justify-center gap-8 py-6">
+      <div className="sticky top-[72px] flex flex-col gap-6 pt-4 pb-6">
         <Rail fill={fill} active={active} />
         <div className="tile spot relative min-h-[380px] overflow-hidden p-8 md:p-10">
           {/* Content swaps at once; the entrance is CSS only, so a stalled animation can never leave the old card showing. */}

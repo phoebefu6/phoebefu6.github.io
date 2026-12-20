@@ -1,4 +1,3 @@
-import { ArrowUpRight } from 'lucide-react'
 import { LinkedinIcon } from '../ui/BrandIcons'
 import { profile } from '../../data/profile'
 import { writeSeries } from '../../data/writes'
@@ -9,19 +8,19 @@ export function NextPost() {
     <a href={profile.socials.linkedin} target="_blank" rel="noreferrer" className="tile spot group flex h-full flex-col p-5">
       <div className="flex items-center justify-between">
         <span className="tile-label">Every week on LinkedIn</span>
-        <LinkedinIcon size={16} />
+        <LinkedinIcon size={16} aria-label="Follow on LinkedIn" />
       </div>
-      <ul className="mt-3 space-y-2">
+      <ul className="mt-3 space-y-2.5">
         {writeSeries.map((s) => (
           <li key={s.id} className="flex items-baseline gap-2">
             <span className="w-9 shrink-0 font-display text-[13px] font-semibold text-accent">{s.day.slice(0, 3)}</span>
-            <span className="text-[14px] font-medium leading-snug text-ink group-hover:text-accent transition-colors">{s.name}</span>
+            <span className="min-w-0">
+              <span className="block text-[14px] font-medium leading-snug text-ink group-hover:text-accent transition-colors">{s.name}</span>
+              <span className="block text-[12px] leading-snug text-muted">{s.format}</span>
+            </span>
           </li>
         ))}
       </ul>
-      <span className="mt-auto inline-flex items-center gap-1 pt-3 text-[13px] font-semibold text-accent">
-        Follow the series <ArrowUpRight size={13} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-      </span>
     </a>
   )
 }
