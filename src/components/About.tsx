@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+import { motion, useScroll, useSpring } from 'framer-motion'
 import { SectionTitle } from './ui/SectionTitle'
 import { Reveal } from './ui/Reveal'
 import { Counter } from './ui/Counter'
@@ -7,6 +9,9 @@ import { GraduationCap, Award } from 'lucide-react'
 import { hued } from '../lib/hue'
 
 export function About() {
+  const line = useRef<HTMLOListElement>(null)
+  const { scrollYProgress } = useScroll({ target: line, offset: ['start 70%', 'end 60%'] })
+  const drawn = useSpring(scrollYProgress, { stiffness: 140, damping: 28 })
   return (
     <section id="about" className="relative py-24 md:py-32">
       <div className="mx-auto max-w-[1240px] px-6 lg:px-10">
@@ -31,7 +36,7 @@ export function About() {
           <aside className="lg:sticky lg:top-24 lg:self-start">
             <Reveal>
               <div className="relative mx-auto aspect-[4/5] max-w-[340px] overflow-hidden rounded-[18px] bg-tint lg:mx-0">
-                <div className="absolute inset-0 grid place-items-center">
+                <div className="absolute inset-0 grid place-items-center" aria-hidden>
                   <span className="font-display text-[120px] font-bold text-accent/10 select-none">pf</span>
                 </div>
                 <img
@@ -78,7 +83,9 @@ export function About() {
           {/* Timeline as a stack of cards */}
           <div>
             <p className="facet-head">Experience</p>
-            <ol className="relative mt-3 space-y-3 before:absolute before:left-[19px] before:top-4 before:bottom-4 before:w-px before:bg-line">
+            <ol ref={line} className="relative mt-3 space-y-3 before:absolute before:left-[19px] before:top-4 before:bottom-4 before:w-px before:bg-line">
+              {/* The career line draws itself as you read down it */}
+              <motion.span aria-hidden className="absolute left-[18px] top-4 bottom-4 w-[3px] origin-top rounded-full" style={{ scaleY: drawn, background: 'linear-gradient(#433a8e, #9fa1f8)' }} />
               {experience.map((job, i) => (
                 <Reveal key={job.company} delay={Math.min(i * 0.04, 0.2)}>
                   <li className="relative pl-12">

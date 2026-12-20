@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X } from 'lucide-react'
+import { Menu, X, Search } from 'lucide-react'
 import { LinkedinIcon } from './ui/BrandIcons'
 import { primaryCta } from '../data/profile'
 
@@ -79,6 +79,16 @@ export function Navbar() {
           })}
         </div>
 
+        <button
+          onClick={() => window.dispatchEvent(new Event('open-palette'))}
+          className="ml-auto lg:ml-0 inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3 py-2 text-[13px] text-muted transition-colors hover:border-peri hover:text-accent"
+          aria-label="Search the site (Command K)"
+        >
+          <Search size={14} />
+          <span className="hidden sm:inline">Search</span>
+          <span className="kbd hidden sm:inline-grid">⌘K</span>
+        </button>
+
         <a
           href={primaryCta.href}
           {...(primaryCta.external ? { target: '_blank', rel: 'noreferrer' } : {})}
@@ -88,7 +98,7 @@ export function Navbar() {
         </a>
 
         <button
-          className="ml-auto lg:hidden rounded-full border border-line p-2 text-ink"
+          className="lg:hidden rounded-full border border-line p-2 text-ink"
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
           aria-expanded={open}

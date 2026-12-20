@@ -3,6 +3,11 @@ import { ArrowRight } from 'lucide-react'
 import { LinkedinIcon } from './ui/BrandIcons'
 import { Magnet } from './ui/Magnet'
 import { profile, primaryCta } from '../data/profile'
+import { liveCourseTotal } from '../data/projects'
+import { Counter } from './ui/Counter'
+import { Tilt } from './ui/Tilt'
+import { Activity } from './bento/Activity'
+import { NextPost } from './bento/NextPost'
 import { track } from '../lib/track'
 
 const ease = [0.21, 0.68, 0.36, 0.98] as const
@@ -101,26 +106,28 @@ function BridgeSketch() {
 
 export function Hero() {
   const reduce = useReducedMotion()
+  const rise = (d: number) => ({
+    initial: reduce ? false : { opacity: 0, y: 24 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.7, delay: d, ease },
+  })
+
   return (
     <section
       id="top"
       className="relative overflow-hidden bg-paper"
-      style={{ background: 'radial-gradient(900px 420px at 85% 10%, #eef0fe, rgba(255,255,255,0) 70%), #fff' }}
+      style={{ background: 'radial-gradient(900px 420px at 85% 0%, #eef0fe, rgba(255,255,255,0) 70%), #fff' }}
     >
-      <div className="relative mx-auto grid w-full max-w-[1240px] items-center gap-12 px-6 pt-32 pb-20 lg:grid-cols-[1.3fr_1fr] lg:px-10 lg:pt-40 lg:pb-28">
-        <div>
-          <motion.p
-            initial={reduce ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease }}
-            className="mb-7 flex flex-wrap gap-2"
-          >
+      {/* Bento: one big statement tile, the mechanism sketch, then live tiles that count, fetch and update. */}
+      <div className="mx-auto grid w-full max-w-[1240px] grid-cols-2 gap-3 px-6 pt-24 pb-10 md:gap-4 lg:grid-cols-12 lg:px-10 lg:pt-28 lg:pb-14">
+        <motion.div {...rise(0)} className="tile spot col-span-2 p-7 md:p-10 lg:col-span-7">
+          <p className="mb-6 flex flex-wrap gap-2">
             <span className="chip solid">Fractional CDAIO</span>
             <span className="chip" style={{ ['--h' as string]: 212 }}>Data &amp; AI leadership</span>
             <span className="chip" style={{ ['--h' as string]: 322 }}>Singapore</span>
-          </motion.p>
+          </p>
 
-          <h1 className="hero-headline text-ink">
+          <h1 className="hero-headline in-tile text-ink">
             <SpringLine delay={0.05}>Anyone can ship now.</SpringLine>
             <SpringLine delay={0.2}>
               Taking it <span className="whitespace-nowrap">end to end</span>
@@ -140,21 +147,9 @@ export function Hero() {
             </SpringLine>
           </h1>
 
-          <motion.p
-            initial={reduce ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.6, ease }}
-            className="mt-7 max-w-[60ch] text-[17px] md:text-lg text-muted leading-relaxed"
-          >
-            {profile.intro}
-          </motion.p>
+          <p className="mt-6 max-w-[58ch] text-[16px] md:text-[17px] text-muted leading-relaxed">{profile.intro}</p>
 
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.75, ease }}
-            className="mt-9 flex flex-wrap items-center gap-3"
-          >
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <Magnet>
               <a
                 href={primaryCta.href}
@@ -170,16 +165,40 @@ export function Hero() {
             <a href="#services" onClick={() => track('cta-hero-services')} className="btn btn-ghost">
               See how I help
             </a>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
 
-        <motion.div
-          initial={reduce ? false : { opacity: 0, scale: 0.97 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2, ease }}
-          className="relative mx-auto w-full max-w-[540px]"
-        >
-          <BridgeSketch />
+        <motion.div {...rise(0.15)} className="tile spot col-span-2 flex items-center justify-center p-4 md:p-6 lg:col-span-5"
+          style={{ background: 'linear-gradient(160deg, #fff 30%, #f5f5fa)' }}>
+          <div className="w-full max-w-[520px]"><BridgeSketch /></div>
+        </motion.div>
+
+        <motion.div {...rise(0.3)} className="col-span-1 lg:col-span-3">
+          <Tilt className="h-full">
+            <a href="#products" className="tile spot flex h-full flex-col p-5">
+              <span className="tile-label">Free courses, live</span>
+              <span className="tile-num mt-3 text-5xl md:text-6xl"><Counter value={liveCourseTotal} /></span>
+              <span className="mt-auto pt-3 text-[13px] font-semibold text-accent">Open the library</span>
+            </a>
+          </Tilt>
+        </motion.div>
+
+        <motion.div {...rise(0.36)} className="col-span-1 lg:col-span-2">
+          <Tilt className="h-full">
+            <a href="#about" className="tile spot flex h-full flex-col p-5">
+              <span className="tile-label">Years in data &amp; AI</span>
+              <span className="tile-num mt-3 text-5xl md:text-6xl"><Counter value={12} suffix="+" /></span>
+              <span className="mt-auto pt-3 text-[13px] text-muted">Teams scaled 0 to 30+</span>
+            </a>
+          </Tilt>
+        </motion.div>
+
+        <motion.div {...rise(0.42)} className="col-span-2 md:col-span-1 lg:col-span-4">
+          <Activity />
+        </motion.div>
+
+        <motion.div {...rise(0.48)} className="col-span-2 md:col-span-1 lg:col-span-3">
+          <NextPost />
         </motion.div>
       </div>
     </section>

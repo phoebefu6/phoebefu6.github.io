@@ -42,7 +42,7 @@ export function Pathways() {
         <Stagger className="grid gap-3 md:grid-cols-3">
           {paths.map((p) => (
             <StaggerItem key={p.id}>
-              <a href={p.href} onClick={() => track(`path-${p.id}`)} className="card group flex h-full items-start gap-4 p-5">
+              <a href={p.href} onClick={() => track(`path-${p.id}`)} className="card spot group flex h-full items-start gap-4 p-5">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[12px] bg-tint-deep text-accent">
                   <p.icon size={18} />
                 </span>

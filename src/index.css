@@ -62,6 +62,8 @@ p { text-wrap: pretty; }
   letter-spacing: -0.03em;
   font-weight: 600;
 }
+/* Inside the bento statement tile the slogan must keep its three lines */
+.hero-headline.in-tile { font-size: clamp(34px, 3.4vw, 50px) !important; }
 .section-headline {
   font-size: clamp(28px, 3vw, 42px) !important;
   line-height: 1.12;
@@ -284,4 +286,66 @@ body.capture-flat #top { min-height: auto; padding-block: 4rem 2rem; }
   html { scroll-behavior: auto; }
   .draw { animation: none; stroke-dashoffset: 0; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ---------- motion kit (2026-12-20 modernisation) ---------- */
+/* Cursor spotlight: src/lib/spotlight.ts writes --mx/--my; the glow is a periwinkle wash, light only. */
+.spot { isolation: isolate; }
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(159, 161, 248, 0.2), transparent 62%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.spot:hover::before { opacity: 1; }
+.spot > * { position: relative; z-index: 1; }
+
+/* Bento tiles */
+.tile {
+  position: relative;
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: 22px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.tile:hover { border-color: #d3d4f6; box-shadow: var(--lift); }
+.tile-label { font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: var(--color-muted); }
+.tile-num { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; color: var(--color-accent); line-height: 1; }
+
+/* Activity heatmap cells: three brand steps on mist (tint, periwinkle, violet) */
+.heat { width: 12px; height: 12px; border-radius: 3px; background: var(--color-tint); }
+.heat[data-l="1"] { background: #e3e4fd; }
+.heat[data-l="2"] { background: #9fa1f8; }
+.heat[data-l="3"] { background: #433a8e; }
+
+/* Command palette */
+.kbd {
+  display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px;
+  border: 1px solid var(--color-line); border-bottom-width: 2px; border-radius: 6px;
+  font: 600 11px/1 var(--font-sans); color: var(--color-muted); background: #fff;
+}
+.cmd-row[aria-selected="true"] { background: var(--color-tint-deep); }
+.cmd-row[aria-selected="true"] .cmd-title { color: var(--color-accent); }
+
+/* Services rail stops and story entrance: CSS only, content never waits on them */
+.rail-stop {
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px;
+  border: 2px solid var(--color-line); background: #fff; color: var(--color-muted);
+  font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
+  transition: background-color 0.3s, border-color 0.3s, color 0.3s, transform 0.3s;
+}
+.rail-stop.on { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+.rail-stop.now { transform: scale(1.15); }
+.story-in { animation: story-in 0.4s cubic-bezier(0.21, 0.68, 0.36, 0.98); }
+@keyframes story-in { from { opacity: 0.001; transform: translateY(18px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .story-in { animation: none; }
+  .spot::before { display: none; }
+  .draw { animation: none; stroke-dashoffset: 0; }
 }
