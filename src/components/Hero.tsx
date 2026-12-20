@@ -1,38 +1,22 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, Sparkles } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { LinkedinIcon } from './ui/BrandIcons'
 import { Magnet } from './ui/Magnet'
 import { profile, primaryCta } from '../data/profile'
 import { track } from '../lib/track'
 
 const ease = [0.21, 0.68, 0.36, 0.98] as const
-/** Spring-with-overshoot curve - the kinetic signature of the hero */
 const spring = [0.16, 1.3, 0.3, 1] as const
 
-/** Whisper-faint dot grid - paper texture, ~6% visibility. */
-function DotGrid() {
-  return (
-    <svg className="absolute inset-0 h-full w-full" aria-hidden>
-      <defs>
-        <pattern id="hero-dots" width="28" height="28" patternUnits="userSpaceOnUse">
-          <circle cx="1.5" cy="1.5" r="1.5" fill="rgba(67,58,142,0.07)" />
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#hero-dots)" />
-    </svg>
-  )
-}
-
-/** One headline line springing up with overshoot, blur snapping to sharp. */
 function SpringLine({ children, delay }: { children: React.ReactNode; delay: number }) {
   const reduce = useReducedMotion()
   return (
     <span className="block">
       <motion.span
         className="inline-block will-change-transform"
-        initial={reduce ? false : { opacity: 0, y: 70, rotate: 4, scale: 0.92, filter: 'blur(6px)' }}
-        animate={{ opacity: 1, y: 0, rotate: 0, scale: 1, filter: 'blur(0px)' }}
-        transition={{ duration: 1, delay, ease: spring }}
+        initial={reduce ? false : { opacity: 0, y: 50, filter: 'blur(6px)' }}
+        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+        transition={{ duration: 0.9, delay, ease: spring }}
       >
         {children}
       </motion.span>
@@ -40,115 +24,162 @@ function SpringLine({ children, delay }: { children: React.ReactNode; delay: num
   )
 }
 
-/** Accent shards raining down the right side on load. */
-function Shards() {
-  const reduce = useReducedMotion()
-  const shards = [
-    { right: '16%', height: 90, color: 'var(--color-peach)', delay: 0.3 },
-    { right: '24%', height: 56, color: 'var(--color-accent)', delay: 0.5 },
-    { right: '9%', height: 120, color: 'var(--color-peach)', delay: 0.42 },
-  ]
-  if (reduce) return null
+/**
+ * The mechanism, hand drawn: a demo sits on one cliff, production on the other.
+ * The gap is what "end to end" means - three planks (trusted data, guardrails,
+ * people who use it) carry the work across; without them pilots fall into the gap.
+ * Ink + violet, one periwinkle plank, one petal-pink touch (brand rule 4).
+ */
+function BridgeSketch() {
+  const ink = '#1f1e3d'
+  const violet = '#433a8e'
   return (
-    <>
-      {shards.map((s, i) => (
-        <motion.span
-          key={i}
-          aria-hidden
-          className="absolute hidden md:block"
-          style={{ right: s.right, top: -s.height, width: 10, height: s.height, background: s.color }}
-          initial={{ y: 0 }}
-          animate={{ y: '46vh' }}
-          transition={{ duration: 1.1 + i * 0.1, delay: s.delay, ease }}
-        />
+    <svg viewBox="0 0 520 452" className="h-auto w-full" role="img"
+      aria-label="Sketch: a demo on the left cliff, production on the right cliff, bridged by three planks - trusted data, guardrails, people who use it. Pilots without the bridge fall into the gap.">
+      {/* cliffs */}
+      <path className="draw" style={{ ['--len' as string]: 700 }} d="M12 262 C70 256 140 258 198 262 L206 418 L12 418"
+        fill="#f5f5fa" stroke={ink} strokeWidth="2.2" strokeLinejoin="round" />
+      <path className="draw" style={{ ['--len' as string]: 700 }} d="M508 236 C440 230 380 232 330 238 L318 418 L508 418"
+        fill="#f5f5fa" stroke={ink} strokeWidth="2.2" strokeLinejoin="round" />
+      {/* hatching on the cliffs */}
+      {[0, 1, 2, 3, 4].map((i) => (
+        <path key={`l${i}`} d={`M${30 + i * 32} ${300 + (i % 2) * 30} l18 -10`} stroke="#c9c8d9" strokeWidth="1.6" strokeLinecap="round" />
       ))}
-    </>
+      {[0, 1, 2, 3].map((i) => (
+        <path key={`r${i}`} d={`M${350 + i * 38} ${290 + (i % 2) * 34} l18 -10`} stroke="#c9c8d9" strokeWidth="1.6" strokeLinecap="round" />
+      ))}
+
+      {/* the gap and what falls into it */}
+      <ellipse cx="262" cy="404" rx="46" ry="10" fill="#f5d3e6" />
+      <path d="M228 300 C236 330 246 352 256 382" fill="none" stroke={violet} strokeWidth="1.6" strokeDasharray="4 5" strokeLinecap="round" />
+      <path d="M250 372 l6 12 l5 -12" fill="none" stroke={violet} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <text x="262" y="444" textAnchor="middle" className="hand" fontSize="19" fill={ink}>where most pilots stop</text>
+
+      {/* three planks */}
+      {[
+        { x: 202, y: 252, label: 'trusted data', fill: '#e3e4fd', ly: 222, lx: 236, anchor: 'end' as const },
+        { x: 246, y: 248, label: 'guardrails', fill: '#9fa1f8', ly: 190, lx: 266, anchor: 'middle' as const },
+        { x: 290, y: 243, label: 'people use it', fill: '#e3e4fd', ly: 156, lx: 318, anchor: 'middle' as const },
+      ].map((p) => (
+        <g key={p.label}>
+          <rect x={p.x} y={p.y} width="40" height="16" rx="3" fill={p.fill} stroke={ink} strokeWidth="2"
+            transform={`rotate(-3 ${p.x + 20} ${p.y + 8})`} />
+          <path d={`M${p.x + 20} ${p.ly + 6} L${p.x + 20} ${p.y - 6}`} stroke={ink} strokeWidth="1.3" strokeDasharray="2 4" />
+          <text x={p.lx} y={p.ly} textAnchor={p.anchor} className="hand" fontSize="20" fontWeight="600" fill={violet}>{p.label}</text>
+        </g>
+      ))}
+
+      {/* left: the demo */}
+      <g>
+        <rect x="58" y="206" width="78" height="48" rx="5" fill="#fff" stroke={ink} strokeWidth="2.2" />
+        <rect x="66" y="214" width="62" height="32" rx="2" fill="#e3e4fd" />
+        <path d="M74 236 l10 -8 l9 5 l14 -11" fill="none" stroke={violet} strokeWidth="2" strokeLinecap="round" />
+        <path d="M48 258 L146 258" stroke={ink} strokeWidth="2.4" strokeLinecap="round" />
+        <text x="97" y="188" textAnchor="middle" className="hand" fontSize="21" fill={ink}>the demo</text>
+        <text x="97" y="168" textAnchor="middle" className="hand" fontSize="17" fill="#6b6a85">anyone ships this now</text>
+      </g>
+
+      {/* right: production, with the metric that moved */}
+      <g>
+        <path d="M456 234 L456 120" stroke={ink} strokeWidth="2.4" strokeLinecap="round" />
+        <path d="M456 122 C476 114 492 130 512 122 L512 152 C492 160 476 144 456 152 Z" fill={violet} />
+        <rect x="372" y="200" width="12" height="32" rx="2" fill="#a6d3fa" stroke={ink} strokeWidth="1.6" />
+        <rect x="390" y="186" width="12" height="46" rx="2" fill="#a6d3fa" stroke={ink} strokeWidth="1.6" />
+        <rect x="408" y="166" width="12" height="66" rx="2" fill={violet} stroke={ink} strokeWidth="1.6" />
+        <text x="430" y="94" textAnchor="middle" className="hand" fontSize="21" fill={ink}>in production,</text>
+        <text x="430" y="114" textAnchor="middle" className="hand" fontSize="21" fill={ink}>metric moved</text>
+      </g>
+
+      {/* the spark line: one hand-drawn arc from pain to solution */}
+      <path className="draw" style={{ ['--len' as string]: 520, animationDelay: '0.6s' }}
+        d="M110 150 C190 40 330 30 410 70" fill="none" stroke={violet} strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M400 60 l12 10 l-14 6" fill="none" stroke={violet} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      <text x="262" y="40" textAnchor="middle" className="hand" fontSize="23" fontWeight="600" fill={violet}>end to end = the bridge</text>
+    </svg>
   )
 }
 
 export function Hero() {
   const reduce = useReducedMotion()
   return (
-    <section id="top" className="relative flex min-h-screen items-center overflow-hidden bg-paper">
-      <DotGrid />
-      <Shards />
+    <section
+      id="top"
+      className="relative overflow-hidden bg-paper"
+      style={{ background: 'radial-gradient(900px 420px at 85% 10%, #eef0fe, rgba(255,255,255,0) 70%), #fff' }}
+    >
+      <div className="relative mx-auto grid w-full max-w-[1240px] items-center gap-12 px-6 pt-32 pb-20 lg:grid-cols-[1.3fr_1fr] lg:px-10 lg:pt-40 lg:pb-28">
+        <div>
+          <motion.p
+            initial={reduce ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease }}
+            className="mb-7 flex flex-wrap gap-2"
+          >
+            <span className="chip solid">Fractional CDAIO</span>
+            <span className="chip" style={{ ['--h' as string]: 212 }}>Data &amp; AI leadership</span>
+            <span className="chip" style={{ ['--h' as string]: 322 }}>Singapore</span>
+          </motion.p>
 
-      {/* Signature accent sweep - the 4px rule draws across on load */}
-      <motion.div
-        className="absolute top-0 left-0 h-1 w-full origin-left bg-accent"
-        initial={reduce ? false : { scaleX: 0 }}
-        animate={{ scaleX: 1 }}
-        transition={{ duration: 0.8, ease: [0.77, 0, 0.18, 1] }}
-        aria-hidden
-      />
+          <h1 className="hero-headline text-ink">
+            <SpringLine delay={0.05}>Anyone can ship now.</SpringLine>
+            <SpringLine delay={0.2}>
+              Taking it <span className="whitespace-nowrap">end to end</span>
+            </SpringLine>
+            <SpringLine delay={0.35}>
+              <span className="relative inline-block isolate text-accent">
+                is still the job.
+                <motion.span
+                  aria-hidden
+                  className="absolute -z-10 bg-peach"
+                  style={{ left: '-0.05em', right: '-0.05em', bottom: '0.06em', height: '0.24em', originX: 0 }}
+                  initial={reduce ? false : { scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 0.6, delay: 1, ease: [0.77, 0, 0.18, 1] }}
+                />
+              </span>
+            </SpringLine>
+          </h1>
 
-      <div className="relative mx-auto w-full max-w-[1700px] px-6 lg:px-12 pt-32 pb-20">
-        <motion.div
-          initial={reduce ? false : { opacity: 0, scale: 0.7 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.55, delay: 0.05, ease: [0.16, 1.4, 0.3, 1] }}
-          className="mb-8 inline-flex items-center gap-2 border border-line bg-tint px-4 py-1.5 text-[13px] font-medium text-ink"
-        >
-          <Sparkles size={13} className="text-accent" />
-          Fractional CDAIO - data & AI leadership, part-time
-        </motion.div>
+          <motion.p
+            initial={reduce ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.6, ease }}
+            className="mt-7 max-w-[60ch] text-[17px] md:text-lg text-muted leading-relaxed"
+          >
+            {profile.intro}
+          </motion.p>
 
-        <h1 className="hero-headline max-w-5xl text-ink">
-          <SpringLine delay={0.1}>Anyone can ship now.</SpringLine>
-          <SpringLine delay={0.28}>
-            Taking it <span className="whitespace-nowrap">end to end</span>
-          </SpringLine>
-          <SpringLine delay={0.46}>
-            <span className="relative inline-block isolate text-accent">
-              is still the job.
-              <motion.span
-                aria-hidden
-                className="absolute -z-10 bg-peach"
-                style={{ left: '-0.05em', right: '-0.05em', bottom: '0.06em', height: '0.22em', originX: 0 }}
-                initial={reduce ? false : { scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.6, delay: 1.15, ease: [0.77, 0, 0.18, 1] }}
-              />
-            </span>
-          </SpringLine>
-        </h1>
-
-        <motion.p
-          initial={reduce ? false : { opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.75, ease }}
-          className="mt-8 max-w-2xl text-lg md:text-xl text-muted leading-relaxed"
-        >
-          {profile.intro}
-        </motion.p>
-
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.9, ease }}
-          className="mt-10 flex flex-wrap items-center gap-4"
-        >
-          <Magnet>
-            <a
-              href={primaryCta.href}
-              {...(primaryCta.external ? { target: '_blank', rel: 'noreferrer' } : {})}
-              onClick={() => track('cta-hero-linkedin')}
-              className="group inline-flex items-center gap-2 rounded-[2px] bg-accent px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-deep"
-            >
-              <LinkedinIcon size={15} />
-              Connect on LinkedIn
-              <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
-            </a>
-          </Magnet>
-          <Magnet>
-            <a
-              href="#services"
-              onClick={() => track('cta-hero-services')}
-              className="inline-flex items-center gap-2 rounded-[2px] border border-ink/25 px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
-            >
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.75, ease }}
+            className="mt-9 flex flex-wrap items-center gap-3"
+          >
+            <Magnet>
+              <a
+                href={primaryCta.href}
+                {...(primaryCta.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                onClick={() => track('cta-hero-linkedin')}
+                className="btn btn-primary group"
+              >
+                <LinkedinIcon size={15} />
+                Connect on LinkedIn
+                <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
+              </a>
+            </Magnet>
+            <a href="#services" onClick={() => track('cta-hero-services')} className="btn btn-ghost">
               See how I help
             </a>
-          </Magnet>
+          </motion.div>
+        </div>
+
+        <motion.div
+          initial={reduce ? false : { opacity: 0, scale: 0.97 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.2, ease }}
+          className="relative mx-auto w-full max-w-[540px]"
+        >
+          <BridgeSketch />
         </motion.div>
       </div>
     </section>

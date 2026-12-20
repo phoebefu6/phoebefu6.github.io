@@ -12,174 +12,167 @@ import { Modal } from './ui/Modal'
 import { GithubIcon } from './ui/BrandIcons'
 import { projects, shelves, courseHubLink, liveCourseTotal } from '../data/projects'
 import type { Project } from '../data/projects'
+import { hued } from '../lib/hue'
 
 const icons: Record<string, LucideIcon> = {
-  Layers,
-  GraduationCap,
-  PackageCheck,
-  Palette,
-  Star,
-  Database,
-  Cpu,
-  Briefcase,
-  LineChart,
-  ShieldCheck,
-  Wrench,
-  Compass,
-  BookOpen,
+  Layers, GraduationCap, PackageCheck, Palette, Star, Database, Cpu,
+  Briefcase, LineChart, ShieldCheck, Wrench, Compass, BookOpen,
 }
 
-/** Hairline tier divider with an uppercase plum label */
-function TierLabel({ label }: { label: string }) {
-  return (
-    <div className="mt-14 mb-5 flex items-center gap-4 first:mt-0">
-      <span className="text-[13px] font-semibold uppercase tracking-[0.1em] text-accent font-display">{label}</span>
-      <span className="h-px flex-1 bg-line" aria-hidden />
-    </div>
-  )
-}
+type View = 'all' | 'products' | 'courses'
 
+/** The library: a sticky facet rail on the left, a filtered shelf on the right (reference layout). */
 export function Products() {
   const [selected, setSelected] = useState<Project | null>(null)
+  const [view, setView] = useState<View>('all')
+
+  const facets: { id: View; label: string; n: number }[] = [
+    { id: 'all', label: 'Everything', n: projects.length + liveCourseTotal },
+    { id: 'products', label: 'Products', n: projects.length },
+    { id: 'courses', label: 'Courses', n: liveCourseTotal },
+  ]
+  const showProducts = view !== 'courses'
+  const showCourses = view !== 'products'
 
   return (
-    <section id="products" className="relative bg-tint py-28 md:py-40">
-      <div className="mx-auto max-w-[1700px] px-6 lg:px-12">
+    <section id="products" className="relative bg-tint py-24 md:py-32">
+      <div className="mx-auto max-w-[1240px] px-6 lg:px-10">
         <SectionTitle
-          kicker="Featured Products"
-          index="02"
-          title="Things I have built and shipped"
-          subtitle="Everything below is live on GitHub - built in the open."
+          title="The library: things I built and shipped"
+          subtitle="Everything here is live and free - products on GitHub, courses on the Learn with Phoebe shelf."
         />
 
-        {/* Tier 1 - flagships */}
-        <TierLabel label="Flagships" />
-        <Stagger className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((p) => {
-            const Icon = icons[p.icon] ?? Layers
-            return (
-              <StaggerItem key={p.id}>
+        <div className="grid gap-8 lg:grid-cols-[250px_1fr]">
+          <nav aria-label="Filter the library" className="lg:sticky lg:top-24 lg:self-start">
+            <p className="facet-head">Show</p>
+            <div className="flex flex-wrap gap-1 lg:flex-col">
+              {facets.map((f) => (
                 <button
-                  onClick={() => setSelected(p)}
-                  className="card group relative flex h-full w-full flex-col p-7 text-left"
+                  key={f.id}
+                  onClick={() => setView(f.id)}
+                  aria-pressed={view === f.id}
+                  className={`facet w-auto lg:w-full ${view === f.id ? 'on' : ''}`}
                 >
-                  <div
-                    className={`absolute top-0 inset-x-0 h-1 transition-all group-hover:h-1.5 ${p.peach ? 'bg-peach' : 'bg-accent'}`}
-                    aria-hidden
-                  />
-                  <div className="flex items-start justify-between">
-                    <span className="grid h-12 w-12 place-items-center rounded-[2px] bg-tint-deep text-accent">
-                      <Icon size={22} />
-                    </span>
-                    <StatusBadge status={p.status} />
-                  </div>
-                  <h3 className="mt-6 text-xl font-semibold tracking-tight text-ink group-hover:text-accent transition-colors">
-                    {p.name}
-                  </h3>
-                  <p className="mt-1 text-sm font-medium text-accent">{p.tagline}</p>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{p.description}</p>
-                  <div className="mt-5 flex flex-wrap gap-1.5">
-                    {p.tech.map((t) => (
-                      <span key={t} className="rounded-[2px] bg-tint px-2 py-0.5 text-[11px] text-muted">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                  <span className="mt-5 inline-flex items-center gap-1 text-[13px] font-semibold text-accent opacity-0 transition-opacity group-hover:opacity-100">
-                    View details <ArrowUpRight size={13} />
-                  </span>
+                  {f.label} <span className="n">{f.n}</span>
                 </button>
-              </StaggerItem>
-            )
-          })}
-        </Stagger>
-
-        {/* Tier 2 - course library, grouped into shelves */}
-        <TierLabel label="Learn with Phoebe · course library" />
-        <Stagger className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {shelves.map((s) => {
-            const Icon = icons[s.icon] ?? GraduationCap
-            return (
-              <StaggerItem key={s.id}>
-                <a
-                  href={courseHubLink}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="card group flex h-full flex-col p-5"
-                >
-                  <span className="flex items-center justify-between">
-                    <span className="grid h-10 w-10 place-items-center rounded-[2px] bg-tint-deep text-accent">
-                      <Icon size={19} />
-                    </span>
-                    <span className="rounded-[2px] bg-tint-deep px-1.5 py-0.5 text-[10px] font-semibold text-accent-deep">
-                      {s.liveCount} LIVE
-                    </span>
+              ))}
+            </div>
+            <p className="facet-head hidden lg:block">Course shelves</p>
+            <div className="hidden lg:flex lg:flex-col lg:gap-0.5">
+              {shelves.map((s) => (
+                <a key={s.id} href={courseHubLink} target="_blank" rel="noreferrer" className="facet">
+                  <span className="flex min-w-0 flex-1 items-center gap-2.5">
+                    <span className="dot" style={hued(s.name)} />
+                    <span className="leading-snug">{s.name}</span>
                   </span>
-                  <span className="mt-4 block text-[15px] font-semibold leading-snug text-ink group-hover:text-accent transition-colors font-display">
-                    {s.name}
-                  </span>
-                  <span className="mt-1 block text-xs text-faint">{s.samples}</span>
+                  <span className="n">{s.liveCount}</span>
                 </a>
-              </StaggerItem>
-            )
-          })}
-          <StaggerItem>
-            <a
-              href={courseHubLink}
-              target="_blank"
-              rel="noreferrer"
-              className="group flex h-full flex-col justify-between rounded-[2px] border border-accent/40 bg-tint-deep p-5 transition-colors hover:border-accent"
-            >
-              <span className="flex items-center justify-between">
-                <span className="grid h-10 w-10 place-items-center rounded-[2px] bg-paper text-accent">
-                  <GraduationCap size={19} />
-                </span>
-                <ArrowUpRight
-                  size={16}
-                  className="text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </span>
-              <span>
-                <span className="mt-4 block text-[15px] font-semibold leading-snug text-ink group-hover:text-accent transition-colors font-display">
-                  Browse all {liveCourseTotal} live courses
-                </span>
-                <span className="mt-1 block text-xs text-ink/80">The course shelf - the series front door</span>
-              </span>
-            </a>
-          </StaggerItem>
-        </Stagger>
+              ))}
+            </div>
+          </nav>
 
+          <div className="min-w-0">
+            {showProducts && (
+              <>
+                <h3 className="mb-4 flex items-baseline gap-3 text-lg font-semibold text-ink">
+                  Products <span className="text-sm font-normal text-muted">{projects.length} live</span>
+                </h3>
+                <Stagger className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                  {projects.map((p) => {
+                    const Icon = icons[p.icon] ?? Layers
+                    return (
+                      <StaggerItem key={p.id} className="h-full">
+                        <button onClick={() => setSelected(p)} className="card group flex h-full w-full flex-col p-6 text-left">
+                          <div className="flex items-start justify-between gap-3">
+                            <span className="grid h-11 w-11 place-items-center rounded-[12px] text-accent" style={{ background: p.peach ? '#f5d3e6' : '#e3e4fd' }}>
+                              <Icon size={20} />
+                            </span>
+                            <StatusBadge status={p.status} />
+                          </div>
+                          <h4 className="mt-5 text-lg font-semibold tracking-tight text-ink group-hover:text-accent transition-colors">
+                            {p.name}
+                          </h4>
+                          <p className="mt-1 text-sm font-medium text-accent">{p.tagline}</p>
+                          <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted">{p.description}</p>
+                          <div className="mt-4 flex flex-wrap gap-1.5">
+                            {p.tech.map((t) => (
+                              <span key={t} className="chip" style={hued(t)}>{t}</span>
+                            ))}
+                          </div>
+                          <span className="mt-4 inline-flex items-center gap-1 border-t border-line pt-3 text-[13px] font-semibold text-accent">
+                            View details <ArrowUpRight size={13} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          </span>
+                        </button>
+                      </StaggerItem>
+                    )
+                  })}
+                </Stagger>
+              </>
+            )}
+
+            {showCourses && (
+              <>
+                <h3 className={`mb-4 flex items-baseline gap-3 text-lg font-semibold text-ink ${showProducts ? 'mt-12' : ''}`}>
+                  Learn with Phoebe <span className="text-sm font-normal text-muted">{liveCourseTotal} live courses on {shelves.length} shelves</span>
+                </h3>
+                <Stagger className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                  {shelves.map((s) => {
+                    const Icon = icons[s.icon] ?? GraduationCap
+                    return (
+                      <StaggerItem key={s.id} className="h-full">
+                        <a href={courseHubLink} target="_blank" rel="noreferrer" className="card group flex h-full items-start gap-3.5 p-4" style={hued(s.name)}>
+                          <span className="hue-well grid h-9 w-9 shrink-0 place-items-center rounded-[10px]">
+                            <Icon size={17} />
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="flex items-baseline justify-between gap-2">
+                              <span className="font-display text-[15px] font-semibold leading-snug text-ink group-hover:text-accent transition-colors">{s.name}</span>
+                              <span className="chip shrink-0 tabular-nums" style={hued(s.name)}>{s.liveCount}</span>
+                            </span>
+                            <span className="mt-1 block text-[13px] leading-snug text-muted">{s.samples}</span>
+                          </span>
+                        </a>
+                      </StaggerItem>
+                    )
+                  })}
+                  <StaggerItem className="h-full">
+                    <a href={courseHubLink} target="_blank" rel="noreferrer" className="card group flex h-full items-center justify-between gap-3 p-4" style={{ background: 'linear-gradient(104deg, #e3e4fd, #eaf4fe)' }}>
+                      <span>
+                        <span className="block font-display text-[15px] font-semibold text-accent">Browse all {liveCourseTotal} courses</span>
+                        <span className="mt-0.5 block text-[13px] text-ink/80">The course shelf - free and open</span>
+                      </span>
+                      <ArrowUpRight size={18} className="shrink-0 text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </a>
+                  </StaggerItem>
+                </Stagger>
+              </>
+            )}
+          </div>
+        </div>
       </div>
 
       <Modal open={!!selected} onClose={() => setSelected(null)}>
         {selected && (
           <div>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2">
               <StatusBadge status={selected.status} />
-              <span className="text-[13px] text-faint">{selected.tech.join(' · ')}</span>
+              {selected.tech.map((t) => (
+                <span key={t} className="chip" style={hued(t)}>{t}</span>
+              ))}
             </div>
             <h3 className="mt-4 text-2xl md:text-3xl font-semibold tracking-tight text-ink">{selected.name}</h3>
-            <p className="mt-1 text-accent font-medium">{selected.tagline}</p>
-            <div className="prose-doc mt-6">
+            <p className="mt-1 font-medium text-accent">{selected.tagline}</p>
+            <span className="spark-bar" aria-hidden />
+            <div className="prose-doc mt-4">
               <ReactMarkdown>{selected.detail}</ReactMarkdown>
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
               {selected.link && (
-                <a
-                  href={selected.link}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-[2px] bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-deep transition-colors"
-                >
+                <a href={selected.link} target="_blank" rel="noreferrer" className="btn btn-primary">
                   Visit live site <ArrowUpRight size={14} />
                 </a>
               )}
-              <a
-                href={selected.repo}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-[2px] border border-ink/25 px-5 py-2.5 text-sm font-semibold text-ink hover:border-accent hover:text-accent transition-colors"
-              >
+              <a href={selected.repo} target="_blank" rel="noreferrer" className="btn btn-ghost">
                 <GithubIcon size={15} /> View code
               </a>
             </div>

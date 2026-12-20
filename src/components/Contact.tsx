@@ -1,5 +1,4 @@
 import { ArrowUpRight } from 'lucide-react'
-import { SectionTitle } from './ui/SectionTitle'
 import { Reveal } from './ui/Reveal'
 import { GithubIcon, LinkedinIcon } from './ui/BrandIcons'
 import { profile, primaryCta } from '../data/profile'
@@ -11,83 +10,76 @@ const channels = [
     href: profile.socials.linkedin,
     icon: LinkedinIcon,
     value: 'phoebe-fu',
-    note: 'Three series a week, and where every conversation starts - send a connection or a DM.',
+    note: 'Three series a week, and where every conversation starts.',
   },
   {
     label: 'GitHub',
     href: profile.socials.github,
     icon: GithubIcon,
     value: 'phoebefu6',
-    note: 'The daily build log - every product on this page lives here, in the open.',
+    note: 'The daily build log - every product on this page lives here.',
   },
 ]
 
+/** One soft cool band (the reference's notice wash) holding the single call to action. */
 export function Contact() {
   return (
-    <section id="contact" className="relative bg-tint py-28 md:py-40">
-      <div className="accent-rule absolute top-0 inset-x-0" aria-hidden />
-      <div className="mx-auto max-w-[1100px] px-6 lg:px-12">
-        <SectionTitle
-          kicker="Contact"
-          title="Let's build something that ships"
-          subtitle="A fractional engagement, a workshop, or an idea worth debating - it starts with a conversation."
-          align="center"
-        />
-
-        <Reveal>
-          <div className="mb-12 flex flex-col items-center gap-3 text-center">
-            <a
-              href={primaryCta.href}
-              {...(primaryCta.external ? { target: '_blank', rel: 'noreferrer' } : {})}
-              onClick={() => track('cta-contact-linkedin')}
-              className="group inline-flex items-center gap-2 rounded-[2px] bg-accent px-8 py-4 text-base font-semibold text-white transition-colors hover:bg-accent-deep"
-            >
-              <LinkedinIcon size={17} />
-              Connect on LinkedIn
-              <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
-            <p className="text-sm text-muted">
-              {profile.email ? (
-                <>Or write to <a className="font-medium text-accent" href={`mailto:${profile.email}`}>{profile.email}</a></>
-              ) : (
-                'Follow or connect first, then send a short note about what you need.'
+    <section id="contact" className="relative px-6 py-24 md:py-32 lg:px-10">
+      <Reveal>
+        <div className="notice mx-auto grid max-w-[1240px] gap-10 p-8 md:p-14 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+          <div>
+            <h2 className="section-headline text-ink">Let's build something that ships</h2>
+            <span className="spark-bar" aria-hidden />
+            <p className="mt-5 max-w-[52ch] text-base md:text-lg leading-relaxed text-ink/80">
+              A fractional engagement, a workshop, or an idea worth debating - it starts with a conversation.
+              {profile.email ? '' : ' Follow or connect first, then send a short note about what you need.'}
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href={primaryCta.href}
+                {...(primaryCta.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                onClick={() => track('cta-contact-linkedin')}
+                className="btn btn-primary group"
+              >
+                <LinkedinIcon size={16} />
+                Connect on LinkedIn
+                <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+              {profile.email && (
+                <a className="btn btn-ghost" href={`mailto:${profile.email}`}>{profile.email}</a>
               )}
+            </div>
+            <p className="mt-6 text-sm text-ink/75">
+              Based in {profile.location}. Working regionally and remotely across ecommerce, healthcare, financial services, and consulting.
             </p>
           </div>
-        </Reveal>
 
-        <div className="grid gap-6 sm:grid-cols-2">
-          {channels.map((c, i) => (
-            <Reveal key={c.label} delay={i * 0.1}>
+          <div className="grid gap-3">
+            {channels.map((c) => (
               <a
+                key={c.label}
                 href={c.href}
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => track(`contact-${c.label.toLowerCase()}`)}
-                className="card group relative flex h-full flex-col items-center p-10 text-center"
+                className="card group flex items-center gap-4 p-5"
               >
-                <div className="accent-rule absolute top-0 inset-x-0 transition-all group-hover:h-1.5" aria-hidden />
-                <span className="grid h-14 w-14 place-items-center rounded-[2px] bg-tint-deep text-accent group-hover:bg-accent group-hover:text-white transition-colors">
-                  <c.icon size={26} />
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[12px] bg-tint-deep text-accent transition-colors group-hover:bg-accent group-hover:text-white">
+                  <c.icon size={22} />
                 </span>
-                <p className="mt-5 text-xl font-semibold text-ink font-display">{c.label}</p>
-                <p className="mt-1 text-sm font-medium text-accent">{c.value}</p>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{c.note}</p>
-                <span className="mt-6 inline-flex items-center gap-1 border-t border-line pt-4 text-[13px] font-semibold text-accent">
-                  Say hello <ArrowUpRight size={13} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-baseline gap-2">
+                    <span className="font-display text-base font-semibold text-ink">{c.label}</span>
+                    <span className="text-[13px] font-medium text-accent">{c.value}</span>
+                  </span>
+                  <span className="mt-0.5 block text-[13px] leading-snug text-muted">{c.note}</span>
                 </span>
+                <ArrowUpRight size={16} className="shrink-0 text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
-            </Reveal>
-          ))}
+            ))}
+          </div>
         </div>
-
-        <Reveal delay={0.2}>
-          <p className="mt-10 text-center text-sm text-muted">
-            Based in {profile.location}. Working with teams regionally and remotely across
-            ecommerce, healthcare, financial services, and consulting.
-          </p>
-        </Reveal>
-      </div>
+      </Reveal>
     </section>
   )
 }

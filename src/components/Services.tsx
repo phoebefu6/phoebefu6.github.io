@@ -1,87 +1,88 @@
 import { Crown, Compass, Database, TrendingUp, Presentation, GraduationCap, Box, Blocks, ArrowRight, Check } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { SectionTitle } from './ui/SectionTitle'
-import { Stagger, StaggerItem } from './ui/Reveal'
+import { Reveal } from './ui/Reveal'
 import { services } from '../data/services'
+import { primaryCta } from '../data/profile'
 import { track } from '../lib/track'
+import { hued } from '../lib/hue'
 
 const featured = services.filter((s) => s.featured)
 const others = services.filter((s) => !s.featured)
 
-const icons: Record<string, LucideIcon> = {
-  Crown,
-  Compass,
-  Database,
-  TrendingUp,
-  Presentation,
-  GraduationCap,
-  Box,
-  Blocks,
-}
+const icons: Record<string, LucideIcon> = { Crown, Compass, Database, TrendingUp, Presentation, GraduationCap, Box, Blocks }
 
+/** Each service is one wide row: what it is, what you get, how it runs. */
 export function Services() {
   return (
-    <section id="services" className="relative py-28 md:py-40">
-      <div className="mx-auto max-w-[1700px] px-6 lg:px-12">
+    <section id="services" className="relative py-24 md:py-32">
+      <div className="mx-auto max-w-[1240px] px-6 lg:px-10">
         <SectionTitle
-          kicker="Services"
-          index="03"
           title="How we can work together"
           subtitle="Built on 12 years of doing the work - not borrowed frameworks."
         />
 
-        <Stagger className="grid gap-6 md:grid-cols-3">
-          {featured.map((s) => {
+        <div className="space-y-4">
+          {featured.map((s, i) => {
             const Icon = icons[s.icon] ?? Box
             return (
-              <StaggerItem key={s.id}>
-                <div className="card group flex h-full flex-col p-7">
-                  <span className="grid h-11 w-11 place-items-center rounded-[2px] bg-tint-deep text-accent">
-                    <Icon size={20} />
-                  </span>
-                  <h3 className="mt-5 text-lg font-semibold tracking-tight text-ink">{s.name}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-muted">{s.overview}</p>
-
-                  <div className="mt-5 space-y-1.5">
-                    {s.outcomes.map((o) => (
-                      <p key={o} className="flex gap-2 text-[13px] text-muted">
-                        <Check size={14} className="mt-0.5 shrink-0 text-accent" />
-                        {o}
-                      </p>
-                    ))}
+              <Reveal key={s.id} delay={i * 0.06}>
+                <article className="card lift grid gap-6 p-6 md:p-8 lg:grid-cols-[1.1fr_1fr_1fr] lg:gap-10">
+                  <div>
+                    <span className="grid h-11 w-11 place-items-center rounded-[12px] bg-tint-deep text-accent">
+                      <Icon size={20} />
+                    </span>
+                    <h3 className="mt-4 text-xl font-semibold tracking-tight text-ink">{s.name}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{s.overview}</p>
                   </div>
 
-                  <div className="mt-5 flex flex-wrap gap-1.5">
-                    {s.process.map((step, i) => (
-                      <span key={step} className="rounded-[2px] bg-tint px-2 py-0.5 text-[11px] text-muted">
-                        {i + 1}. {step}
-                      </span>
-                    ))}
+                  <div>
+                    <p className="facet-head">What you get</p>
+                    <ul className="space-y-2">
+                      {s.outcomes.map((o) => (
+                        <li key={o} className="flex gap-2.5 text-sm leading-relaxed text-ink">
+                          <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-tint-deep text-accent">
+                            <Check size={12} strokeWidth={3} />
+                          </span>
+                          {o}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
-                  <div className="mt-auto pt-6 border-t border-line">
+                  <div className="flex flex-col">
+                    <p className="facet-head">How it runs</p>
+                    <ol className="flex flex-wrap gap-1.5">
+                      {s.process.map((step, n) => (
+                        <li key={step} className="chip" style={hued(step)}>
+                          <span className="tabular-nums opacity-70">{n + 1}</span> {step}
+                        </li>
+                      ))}
+                    </ol>
                     <a
-                      href="#contact"
+                      href={primaryCta.href}
+                      {...(primaryCta.external ? { target: '_blank', rel: 'noreferrer' } : {})}
                       onClick={() => track(`service-${s.id}`)}
-                      className="inline-flex items-center gap-1 text-[13px] font-semibold text-accent hover:text-accent-deep transition-colors"
+                      className="group mt-auto inline-flex items-center gap-1 pt-5 text-[13px] font-semibold text-accent hover:text-accent-deep transition-colors"
                     >
-                      Curious? Let's chat <ArrowRight size={13} />
+                      Curious? Let's talk on LinkedIn <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
                     </a>
                   </div>
-                </div>
-              </StaggerItem>
+                </article>
+              </Reveal>
             )
           })}
-        </Stagger>
+        </div>
 
         {others.length > 0 && (
-          <p className="mt-10 text-sm leading-relaxed text-muted">
-            <span className="font-semibold text-ink">Also available: </span>
-            {others.map((s) => s.name).join(' · ')}.{' '}
-            <a href="#contact" className="font-semibold text-accent hover:text-accent-deep">
-              Ask about scope
-            </a>
-          </p>
+          <Reveal>
+            <div className="mt-8 flex flex-wrap items-center gap-2">
+              <span className="mr-1 text-sm font-semibold text-ink">Also available</span>
+              {others.map((s) => (
+                <span key={s.id} className="chip plain">{s.name}</span>
+              ))}
+            </div>
+          </Reveal>
         )}
       </div>
     </section>

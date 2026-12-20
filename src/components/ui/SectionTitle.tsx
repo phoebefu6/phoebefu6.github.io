@@ -1,26 +1,19 @@
 import { Reveal } from './Reveal'
 
 interface SectionTitleProps {
-  kicker: string
   title: string
   subtitle?: string
   align?: 'left' | 'center'
-  /** Ghost numeral rendered huge and faint behind the title, e.g. "01" */
-  index?: string
 }
 
-export function SectionTitle({ kicker, title, subtitle, align = 'left', index }: SectionTitleProps) {
-  const alignCls = align === 'center' ? 'text-center mx-auto' : ''
+/** Heading + the signature gradient bar (reference move). No kicker, no section numbers. */
+export function SectionTitle({ title, subtitle, align = 'left' }: SectionTitleProps) {
+  const center = align === 'center'
   return (
-    <div className="relative isolate">
-      {index && <span className="ghost-numeral" aria-hidden>{index}</span>}
-      <Reveal className={`max-w-2xl mb-14 md:mb-20 ${alignCls}`}>
-        <p className="kicker mb-4">{kicker}</p>
-        <h2 className="section-headline text-ink">
-          {title}
-        </h2>
-        {subtitle && <p className="mt-5 text-base md:text-lg text-muted leading-relaxed">{subtitle}</p>}
-      </Reveal>
-    </div>
+    <Reveal className={`max-w-2xl mb-12 md:mb-14 ${center ? 'text-center mx-auto' : ''}`}>
+      <h2 className="section-headline text-ink">{title}</h2>
+      <span className={`spark-bar ${center ? 'mx-auto' : ''}`} aria-hidden />
+      {subtitle && <p className="mt-5 text-base md:text-lg text-muted leading-relaxed">{subtitle}</p>}
+    </Reveal>
   )
 }

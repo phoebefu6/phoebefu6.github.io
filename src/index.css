@@ -1,10 +1,14 @@
 @import "tailwindcss";
 
 /* Phoebe Fu personal brand v3.1, LOCKED 2026-12-09 - values from phoebe-skill-vault core-skill-router/references/brand-phoebe.md.
-   Token names kept (accent, peach) so components need no edits: accent = Midnight Violet, peach = Petal pink. */
+   Never type a hex here that is not in that file. Token names kept (accent, peach) so components stay readable:
+   accent = Midnight Violet, peach = Petal pink.
+   2026-12-19 revamp: layout + craft moves borrowed from public-speaking-partner (gradient underline bar,
+   pill nav, hue-coded pastel chips, library sidebar, soft-lift cards, rounded 12px) - re-done in brand colours only. */
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Poppins", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
 
   --color-paper: #ffffff;
   --color-ink: #1f1e3d;
@@ -12,17 +16,28 @@
   --color-muted: #6b6a85;
   --color-faint: #6b6a85; /* = muted; old faint #9c9bb3 was 2.7:1 on white, brand needs 4.5 */
   --color-line: #e6e6ef;
-  --color-tint: #f5f5fa;
-  --color-tint-deep: #e3e4fd;
-  --color-accent: #433a8e;
+  --color-tint: #f5f5fa;       /* mist */
+  --color-tint-deep: #e3e4fd;  /* tint */
+  --color-accent: #433a8e;     /* Midnight Violet */
   --color-accent-deep: #2f2870;
-  --color-peach: #f5d3e6;
+  --color-peri: #9fa1f8;       /* Periwinkle - fill only */
+  --color-sky: #a6d3fa;        /* Sky - fill only */
+  --color-steel: #5686b8;      /* chart blue */
+  --color-peach: #f5d3e6;      /* Petal pink - fill only */
   --color-peach-ink: #433a8e;
+  --color-success: #87cd9b;
+  --color-success-ink: #3b7360;
 }
 
-html {
-  scroll-behavior: smooth;
+:root {
+  color-scheme: light;
+  /* The signature bar under every heading: violet into periwinkle, sky, petal pink. */
+  --spark: linear-gradient(90deg, #433a8e, #9fa1f8 40%, #a6d3fa 70%, #f5d3e6);
+  --pill: linear-gradient(100deg, #2f2870, #433a8e 60%, #5b52a8);
+  --lift: 0 14px 30px -18px rgba(67, 58, 142, 0.45);
 }
+
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 
 body {
   background-color: var(--color-paper);
@@ -31,62 +46,164 @@ body {
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  line-height: 1.55;
 }
 
-h1, h2, h3, h4 {
-  font-family: var(--font-display);
-}
+h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; }
+p { text-wrap: pretty; }
 
-::selection {
-  background: rgba(67, 58, 142, 0.18);
-}
+::selection { background: #e3e4fd; color: #2f2870; }
+:focus-visible { outline: 2px solid #433a8e; outline-offset: 3px; border-radius: 8px; }
 
-/* Bulletproof type scale - plain CSS, no nesting/layers, survives older browsers
-   that misparse Tailwind v4's nested output and drop utility rules. */
+/* ---------- type scale (plain CSS: survives browsers that drop Tailwind v4 nested rules) ---------- */
 .hero-headline {
-  font-size: clamp(44px, 6.5vw, 96px) !important;
+  font-size: clamp(40px, 4.3vw, 62px) !important;
   line-height: 1.04;
   letter-spacing: -0.03em;
   font-weight: 600;
 }
 .section-headline {
-  font-size: clamp(30px, 3.4vw, 48px) !important;
-  line-height: 1.1;
+  font-size: clamp(28px, 3vw, 42px) !important;
+  line-height: 1.12;
   letter-spacing: -0.02em;
   font-weight: 600;
 }
+/* Reference move 1: a short gradient bar sits under every section heading */
+.spark-bar {
+  display: block;
+  width: 64px;
+  height: 5px;
+  border-radius: 3px;
+  margin-top: 14px;
+  background: var(--spark);
+}
+.hand { font-family: var(--font-hand); }
 
-/* Kicker - 11-12px uppercase letterspaced */
-.kicker {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-accent);
+/* ---------- wordmark (reference move 2) ---------- */
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(95deg, #2f2870, #433a8e 45%, #5686b8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-/* Card - flat and crisp: white, hairline, sharp corners, no shadow */
+/* ---------- sticky blurred header + pill nav (reference move 3) ---------- */
+.site-header {
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  backdrop-filter: saturate(1.4) blur(10px);
+}
+.nav-pill {
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-muted);
+  transition: color 0.15s ease;
+}
+.nav-pill:hover { color: var(--color-accent); }
+.nav-pill.on { color: #fff; }
+.nav-pill-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--pill);
+  box-shadow: 0 4px 14px -5px rgba(67, 58, 142, 0.6);
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.btn-primary { background: var(--pill); color: #fff; box-shadow: 0 8px 20px -10px rgba(67, 58, 142, 0.8); }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 26px -10px rgba(67, 58, 142, 0.85); }
+.btn-ghost { background: #fff; color: var(--color-ink); border: 1px solid var(--color-line); }
+.btn-ghost:hover { border-color: #9fa1f8; color: var(--color-accent); }
+
+/* ---------- cards: white, hairline, 12px, soft lift (reference move 4) ---------- */
 .card {
+  position: relative;
   background: var(--color-paper);
   border: 1px solid var(--color-line);
-  border-radius: 2px;
-  transition: border-color 0.25s ease, background-color 0.25s ease;
+  border-radius: 14px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
-.card:hover {
-  border-color: rgba(67, 58, 142, 0.45);
+a.card:hover, button.card:hover, .card.lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--lift);
+  border-color: #d3d4f6;
+}
+/* Library tiles: the icon well takes the shelf's hue, so a shelf keeps its colour everywhere */
+.hue-well { background: hsl(var(--h, 245) 86% 93%); color: hsl(var(--h, 245) 45% 30%); }
+
+/* ---------- hue chips (reference move 5): a label keeps its colour everywhere.
+   Hue range is held to the brand's cool family (blue -> violet -> petal pink). ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  background: hsl(var(--h, 245) 86% 95%);
+  color: hsl(var(--h, 245) 45% 30%);
+}
+.chip.plain { background: transparent; color: var(--color-muted); border: 1px solid var(--color-line); font-weight: 500; }
+.chip.solid { background: var(--pill); color: #fff; }
+.chip.ok { background: #e4f4e9; color: #3b7360; }
+.dot { width: 9px; height: 9px; border-radius: 50%; flex: none; background: hsl(var(--h, 245) 62% 72%); }
+
+/* ---------- library facets (reference move 6) ---------- */
+.facet-head {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin: 20px 0 6px;
+}
+.facet-head:first-child { margin-top: 0; }
+.facet {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  border-radius: 9px;
+  padding: 7px 10px;
+  font-size: 14px;
+  color: var(--color-ink);
+  transition: background-color 0.15s ease;
+}
+.facet:hover { background: var(--color-tint-deep); }
+.facet .n { color: var(--color-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.facet.on { background: var(--pill); color: #fff; font-weight: 600; }
+.facet.on .n { color: #e3e4fd; }
+
+/* ---------- notice band (reference move 7): soft cool wash ---------- */
+.notice {
+  background: linear-gradient(104deg, #e3e4fd, #eaf4fe 55%, #fbeef5);
+  border-radius: 20px;
 }
 
-/* Signature: solid 4px accent rule */
-.accent-rule {
-  height: 4px;
-  background: var(--color-accent);
-}
-
-/* Peach marker highlight - the win light, once or twice per view */
+/* ---------- hero highlighter ---------- */
 .peach-mark {
   position: relative;
   display: inline-block;
-  isolation: isolate; /* keep the ::after behind the text but above the page bg */
+  isolation: isolate;
 }
 .peach-mark::after {
   content: "";
@@ -99,14 +216,18 @@ h1, h2, h3, h4 {
   z-index: -1;
 }
 
-/* ClickSpark rays - burst outward, fade */
+/* Sketch strokes draw in once on load (the one authored motion moment) */
+.draw { stroke-dasharray: var(--len, 600); stroke-dashoffset: var(--len, 600); animation: draw 1.4s ease-out forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* ClickSpark rays */
 .spark-ray {
   position: absolute;
   left: -1px;
   top: -14px;
   width: 2px;
   height: 10px;
-  background: var(--color-accent);
+  background: var(--color-peri);
   transform-origin: 1px 14px;
   animation: spark-burst 0.45s ease-out forwards;
 }
@@ -115,41 +236,10 @@ h1, h2, h3, h4 {
   100% { opacity: 0; scale: 1; translate: 0 -14px; }
 }
 
-/* Cards position their own accent bars; overflow stays clipped.
-   (GlareHover light pass retired 2026-07 - swapped for the hero spring choreography.) */
-.card {
-  position: relative;
-  overflow: hidden;
-}
-
-/* Course-rank ghost numeral - outlined Poppins digits on the course library cards */
-.course-rank {
-  font-family: var(--font-display);
-  font-weight: 700;
-  color: var(--color-tint-deep);
-  -webkit-text-stroke: 1px var(--color-accent);
-}
-
-/* Ghost numeral - giant faint section number behind the title */
-.ghost-numeral {
-  position: absolute;
-  top: -0.35em;
-  right: 0;
-  font-family: var(--font-display);
-  font-size: clamp(120px, 16vw, 220px);
-  font-weight: 700;
-  line-height: 1;
-  color: var(--color-tint-deep);
-  user-select: none;
-  pointer-events: none;
-  z-index: -1;
-}
-
-/* Thin scrollbar for internal scroll areas */
 .thin-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
-.thin-scroll::-webkit-scrollbar-thumb { background: var(--color-line); border-radius: 0; }
+.thin-scroll::-webkit-scrollbar-thumb { background: var(--color-line); border-radius: 6px; }
 
-/* Markdown body inside modals/articles */
+/* ---------- markdown inside the product modal ---------- */
 .prose-doc h1, .prose-doc h2, .prose-doc h3 {
   color: var(--color-ink);
   font-family: var(--font-display);
@@ -169,36 +259,29 @@ h1, h2, h3, h4 {
   background: var(--color-tint-deep);
   color: var(--color-accent-deep);
   padding: 0.15em 0.4em;
-  border-radius: 2px;
+  border-radius: 6px;
   font-size: 0.85em;
 }
 .prose-doc pre {
   background: var(--color-tint);
   border: 1px solid var(--color-line);
-  border-radius: 2px;
+  border-radius: 10px;
   padding: 1rem 1.25rem;
   overflow-x: auto;
   margin: 1em 0;
 }
 .prose-doc pre code { background: none; padding: 0; color: var(--color-ink); }
 .prose-doc blockquote {
-  border-left: 3px solid var(--color-accent);
+  border-left: 3px solid var(--color-peri);
   padding-left: 1rem;
   color: var(--color-ink);
-  font-style: italic;
 }
 
-/* Capture helper (?flat=1) - hero collapses so one tall screenshot shows all sections */
-body.capture-flat #top {
-  min-height: auto;
-  padding-block: 4rem 2rem;
-}
+/* Capture helper (?flat=1) */
+body.capture-flat #top { min-height: auto; padding-block: 4rem 2rem; }
 
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+  .draw { animation: none; stroke-dashoffset: 0; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
