@@ -68,7 +68,7 @@ export function About() {
                   <div>
                     <p className="text-sm font-medium text-ink">{ed.degree}</p>
                     <p className="text-[13px] text-muted">
-                      {ed.school} · {ed.year} · <span className="peach-mark font-semibold text-ink">{ed.note}</span>
+                      {ed.school} · {ed.year}{ed.note && <> · <span className="peach-mark font-semibold text-ink">{ed.note}</span></>}
                     </p>
                   </div>
                 </div>

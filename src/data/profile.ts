@@ -62,7 +62,12 @@ export const stats: Stat[] = [
   { label: 'Products live on GitHub', value: productsLiveOnGitHub, suffix: '' },
 ]
 
-export const education = [
+export const education: { degree: string; school: string; year: string; note?: string }[] = [
+  {
+    degree: 'Transforming Your Business with AI, Executive Program',
+    school: 'INSEAD',
+    year: '2026',
+  },
   {
     degree: 'Chief Data, Analytics and AI Officer, Executive Program',
     school: 'National University of Singapore',
