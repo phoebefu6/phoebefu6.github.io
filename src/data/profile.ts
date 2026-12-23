@@ -6,7 +6,7 @@ export const profile = {
   role: 'Data & AI Leader · Builder · Fractional CDAIO',
   tagline: 'I turn data and AI into products, teams, and decisions that ship.',
   intro:
-    'Head of Data Science & Applied AI at example-company. 12 years building and scaling data and AI teams across ecommerce, healthcare, banking, consulting, and retail. Certified Chief Data, Analytics and AI Officer (NUS, Full Marks). I set the data and AI agenda end to end and own what ships: roadmap, quality, guardrails and governance.',
+    'Head of Data Science & Applied AI. 12 years building and scaling data and AI teams across ecommerce, healthcare, banking, consulting, and retail. Certified Chief Data, Analytics and AI Officer (NUS, Full Marks). I set the data and AI agenda end to end and own what ships: roadmap, quality, guardrails and governance.',
   philosophy:
     'Strategy decks do not move metrics. Working systems do.',
   location: 'Singapore',

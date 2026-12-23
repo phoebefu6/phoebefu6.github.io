@@ -9,7 +9,7 @@ export interface Experience {
 
 export const experience: Experience[] = [
   {
-    company: 'example-company',
+    company: 'B2B technology company',
     role: 'Head, Data Science & Applied AI',
     period: 'Jun 2024 - Present',
     location: 'Singapore',
