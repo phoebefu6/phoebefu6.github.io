@@ -4,7 +4,7 @@
   "excludedBuckets": [
     "move"
   ],
-  "generatedAt": "2026-12-20T07:05:14.590Z",
+  "generatedAt": "2026-12-24T15:37:20.869Z",
   "shelves": [
     {
       "id": "data-analytics-engineering",
@@ -15,7 +15,7 @@
       ],
       "samples": "SQL, warehouse, dbt, pipelines, streaming",
       "icon": "Database",
-      "liveCount": 44
+      "liveCount": 45
     },
     {
       "id": "ai-llms",
