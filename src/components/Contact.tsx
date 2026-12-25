@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import { Reveal } from './ui/Reveal'
 import { GithubIcon, LinkedinIcon } from './ui/BrandIcons'
+import { Duo } from './ui/Duo'
 import { profile, primaryCta } from '../data/profile'
 import { track } from '../lib/track'
 
@@ -28,8 +29,13 @@ export function Contact() {
       <Reveal>
         <div className="notice mx-auto grid max-w-[1240px] gap-10 p-8 md:p-14 lg:grid-cols-[1.2fr_1fr] lg:items-center">
           <div>
-            <h2 className="section-headline text-ink">Let's build something that ships</h2>
-            <span className="spark-bar" aria-hidden />
+            <div className="flex items-start gap-4">
+              <Duo name="ChatsCircle" size={52} />
+              <div className="min-w-0">
+                <h2 className="section-headline text-ink">Let's build something that ships</h2>
+                <span className="spark-bar" aria-hidden />
+              </div>
+            </div>
             <p className="mt-5 max-w-[52ch] text-base md:text-lg leading-relaxed text-ink/80">
               A fractional engagement, a workshop, or an idea worth debating - it starts with a conversation.
               {profile.email ? '' : ' Follow or connect first, then send a short note about what you need.'}

@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from 'framer-motion'
-import { Crown, Compass, Presentation, Box, ArrowRight, Check } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
+import { Duo } from './ui/Duo'
 import { SectionTitle } from './ui/SectionTitle'
 import { Reveal } from './ui/Reveal'
 import { services, type Service } from '../data/services'
@@ -9,7 +9,6 @@ import { primaryCta } from '../data/profile'
 import { track } from '../lib/track'
 import { hued } from '../lib/hue'
 
-const icons: Record<string, LucideIcon> = { Crown, Compass, Presentation }
 const others = services.filter((s) => !s.featured)
 
 /**
@@ -26,14 +25,15 @@ const stages: { serviceId: string; step: string; question: string }[] = [
 const byId = new Map(services.map((s) => [s.id, s]))
 const story = stages.map((st) => ({ ...st, service: byId.get(st.serviceId) as Service })).filter((s) => s.service)
 const railStops = [...story.map((s) => s.step), 'In production']
+/** One picture per stop on the crossing, same order as railStops. */
+const railIcons = ['Lightbulb', 'ShieldCheck', 'UsersThree', 'RocketLaunch']
 
 function ServiceBody({ s }: { s: Service }) {
-  const Icon = icons[s.icon] ?? Box
   return (
     <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-10">
       <div>
-        <h3 className="flex items-center gap-3 text-2xl font-semibold tracking-tight text-ink md:text-3xl">
-          <Icon size={26} className="shrink-0 text-accent" strokeWidth={2} aria-hidden />
+        <h3 className="flex items-center gap-4 text-2xl font-semibold tracking-tight text-ink md:text-3xl">
+          <Duo name={s.icon} size={56} />
           {s.name}
         </h3>
         <p className="mt-3 text-[15px] leading-relaxed text-muted">{s.overview}</p>
@@ -75,9 +75,9 @@ function ServiceBody({ s }: { s: Service }) {
 function Rail({ fill, active }: { fill: number | ReturnType<typeof useSpring>; active: number }) {
   return (
     <div className="relative px-2">
-      <div className="absolute left-[calc(12.5%)] right-[calc(12.5%)] top-[13px] h-[3px] rounded-full bg-line" aria-hidden />
+      <div className="absolute left-[calc(12.5%)] right-[calc(12.5%)] top-[19px] h-[3px] rounded-full bg-line" aria-hidden />
       <motion.div
-        className="absolute left-[calc(12.5%)] top-[13px] h-[3px] origin-left rounded-full"
+        className="absolute left-[calc(12.5%)] top-[19px] h-[3px] origin-left rounded-full"
         style={{ right: 'calc(12.5%)', scaleX: fill, background: 'var(--spark)' }}
         aria-hidden
       />
@@ -86,7 +86,10 @@ function Rail({ fill, active }: { fill: number | ReturnType<typeof useSpring>; a
           const reached = i <= active
           return (
             <li key={label} className="flex flex-col items-center text-center">
-              <span className={`rail-stop ${reached ? 'on' : ''} ${i === active ? 'now' : ''}`}>{i + 1}</span>
+              <span className={`rail-stop ${reached ? 'on' : ''} ${i === active ? 'now' : ''}`}>
+                <Duo name={railIcons[i]} size={22} bare className="!text-current" />
+                <span className="sr-only">Stop {i + 1}</span>
+              </span>
               <span className={`hand mt-2 text-[19px] leading-tight ${reached ? 'text-accent' : 'text-muted'}`}>{label}</span>
             </li>
           )
@@ -152,6 +155,7 @@ export function Services() {
     <section id="services" className="relative py-24 md:py-32">
       <div className="mx-auto max-w-[1240px] px-6 lg:px-10">
         <SectionTitle
+          icon="Handshake"
           title="How we can work together"
           subtitle="Three stretches of the same bridge: from a demo that works to AI people use. Built on 12 years of doing the work."
         />
@@ -163,7 +167,7 @@ export function Services() {
             <div className="mt-8 flex flex-wrap items-center gap-2">
               <span className="mr-1 text-sm font-semibold text-ink">Also available</span>
               {others.map((s) => (
-                <span key={s.id} className="chip plain">{s.name}</span>
+                <span key={s.id} className="chip plain gap-1.5"><Duo name={s.icon} size={16} bare />{s.name}</span>
               ))}
             </div>
           </Reveal>

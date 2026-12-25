@@ -305,6 +305,19 @@ body.capture-flat #top { min-height: auto; padding-block: 4rem 2rem; }
 .spot:hover::before { opacity: 1; }
 .spot > * { position: relative; z-index: 1; }
 
+/* Duotone picture icons (ui/Duo.tsx): violet line, one brand accent as the second layer.
+   Phosphor marks that layer with opacity="0.2"; here it becomes a solid accent fill.
+   A CSS fill beats the SVG attribute, which is exactly what this relies on. */
+.duo { display: inline-grid; place-items: center; flex-shrink: 0; color: var(--color-accent); background: var(--color-tint-deep); }
+.duo-peri { --duo-fill: var(--color-peri); }
+.duo-sky { --duo-fill: var(--color-sky); }
+.duo-pink { --duo-fill: var(--color-peach); }
+.duo svg [opacity], svg.duo-glyph [opacity] { opacity: 1; fill: var(--duo-fill); }
+svg.duo-glyph { color: var(--color-accent); flex-shrink: 0; }
+.duo { transition: transform 0.25s cubic-bezier(0.21, 0.68, 0.36, 0.98); }
+.group:hover .duo { transform: translateY(-2px) rotate(-4deg); }
+@media (prefers-reduced-motion: reduce) { .group:hover .duo { transform: none; } }
+
 /* Bento tiles */
 .tile {
   position: relative;
@@ -334,13 +347,15 @@ body.capture-flat #top { min-height: auto; padding-block: 4rem 2rem; }
 
 /* Services rail stops and story entrance: CSS only, content never waits on them */
 .rail-stop {
-  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px;
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px;
   border: 2px solid var(--color-line); background: #fff; color: var(--color-muted);
   font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
   transition: background-color 0.3s, border-color 0.3s, color 0.3s, transform 0.3s;
 }
 .rail-stop.on { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
 .rail-stop.now { transform: scale(1.15); }
+.rail-stop svg [opacity] { opacity: 1; fill: var(--color-tint-deep); }
+.rail-stop.on svg [opacity] { fill: var(--color-peri); }
 .story-in { animation: story-in 0.4s cubic-bezier(0.21, 0.68, 0.36, 0.98); }
 @keyframes story-in { from { opacity: 0.001; transform: translateY(18px); } }
 

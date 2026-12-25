@@ -2,21 +2,15 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion'
 import ReactMarkdown from 'react-markdown'
 import {
-  ArrowUpRight, X, Layers, GraduationCap, PackageCheck, Palette, Star,
-  Database, Cpu, Briefcase, LineChart, ShieldCheck, Wrench, Compass, BookOpen,
+  ArrowUpRight, X,
 } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+import { Duo } from './ui/Duo'
 import { SectionTitle } from './ui/SectionTitle'
 import { StatusBadge } from './ui/StatusBadge'
 import { GithubIcon } from './ui/BrandIcons'
 import { projects, shelves, courseHubLink, liveCourseTotal } from '../data/projects'
 import type { Project } from '../data/projects'
 import { hued } from '../lib/hue'
-
-const icons: Record<string, LucideIcon> = {
-  Layers, GraduationCap, PackageCheck, Palette, Star, Database, Cpu,
-  Briefcase, LineChart, ShieldCheck, Wrench, Compass, BookOpen,
-}
 
 type View = 'all' | 'products' | 'courses'
 
@@ -52,6 +46,7 @@ export function Products() {
     <section id="products" className="relative bg-tint py-24 md:py-32">
       <div className="mx-auto max-w-[1240px] px-6 lg:px-10">
         <SectionTitle
+          icon="Stack"
           title="The library: things I built and shipped"
           subtitle="Everything here is live and free - products on GitHub, courses on the Learn with Phoebe shelf."
         />
@@ -94,8 +89,7 @@ export function Products() {
                   Products <span className="text-sm font-normal text-muted">{projects.length} live</span>
                 </h3>
                 <motion.div layout className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                  {projects.map((p) => {
-                    const Icon = icons[p.icon] ?? Layers
+                  {projects.map((p, i) => {
                     return (
                       <motion.button
                         layout
@@ -110,9 +104,7 @@ export function Products() {
                         style={{ borderRadius: 14 }}
                       >
                           <div className="flex items-start justify-between gap-3">
-                            <span className="grid h-11 w-11 place-items-center rounded-[12px] text-accent" style={{ background: p.peach ? '#f5d3e6' : '#e3e4fd' }}>
-                              <Icon size={20} />
-                            </span>
+                            <Duo name={p.icon} tone={p.peach ? 'pink' : i % 2 ? 'sky' : 'peri'} size={52} />
                             <StatusBadge status={p.status} />
                           </div>
                           <h4 className="mt-5 text-lg font-semibold tracking-tight text-ink group-hover:text-accent transition-colors">
@@ -143,14 +135,11 @@ export function Products() {
                   Learn with Phoebe <span className="text-sm font-normal text-muted">{liveCourseTotal} live courses on {shelves.length} shelves</span>
                 </h3>
                 <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                  {shelves.map((s) => {
-                    const Icon = icons[s.icon] ?? GraduationCap
+                  {shelves.map((s, i) => {
                     return (
                       <div key={s.id} className="h-full">
                         <a href={courseHubLink} target="_blank" rel="noreferrer" className="card spot group flex h-full items-start gap-3.5 p-4" style={hued(s.name)}>
-                          <span className="hue-well grid h-9 w-9 shrink-0 place-items-center rounded-[10px]">
-                            <Icon size={17} />
-                          </span>
+                          <Duo name={s.icon} tone={i % 2 ? 'sky' : 'peri'} size={44} />
                           <span className="min-w-0 flex-1">
                             <span className="flex items-baseline justify-between gap-2">
                               <span className="font-display text-[15px] font-semibold leading-snug text-ink group-hover:text-accent transition-colors">{s.name}</span>

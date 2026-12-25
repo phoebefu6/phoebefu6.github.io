@@ -15,7 +15,7 @@ export function About() {
   return (
     <section id="about" className="relative py-24 md:py-32">
       <div className="mx-auto max-w-[1240px] px-6 lg:px-10">
-        <SectionTitle title="A data & AI leader who gets it to production" subtitle={profile.philosophy} />
+        <SectionTitle icon="UserFocus" title="A data & AI leader who gets it to production" subtitle={profile.philosophy} />
 
         {/* One hairline strip of numbers - not a wall of stat cards */}
         <Reveal>
