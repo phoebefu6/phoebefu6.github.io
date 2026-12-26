@@ -4,7 +4,7 @@
   "excludedBuckets": [
     "move"
   ],
-  "generatedAt": "2026-12-25T07:41:35.038Z",
+  "generatedAt": "2026-12-26T07:48:46.711Z",
   "shelves": [
     {
       "id": "data-analytics-engineering",
@@ -15,7 +15,7 @@
       ],
       "samples": "SQL, warehouse, dbt, pipelines, streaming",
       "icon": "Database",
-      "liveCount": 48
+      "liveCount": 53
     },
     {
       "id": "ai-llms",
@@ -25,7 +25,7 @@
       ],
       "samples": "Claude, RAG, agents, evals, MCP",
       "icon": "Cpu",
-      "liveCount": 25
+      "liveCount": 27
     },
     {
       "id": "applied-ai",
@@ -84,7 +84,7 @@
       ],
       "samples": "Strategy, PMO, product, finance, shipping",
       "icon": "Compass",
-      "liveCount": 47
+      "liveCount": 48
     }
   ]
 }
